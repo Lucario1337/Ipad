@@ -184,6 +184,7 @@ tr.me td{color:var(--zero);font-weight:600}
             <div class="zerog"><h3>Schwerelos</h3>Ohne Schwerkraft steigt heiße Luft nicht auf. Sauerstoff kommt nur langsam von allen Seiten. Die Flamme wird <b>rund, kleiner und bläulich</b>.</div>
           </div>
           <p class="key"><span><span class="dot hot"></span>heiße Luft</span><span><span class="dot cold"></span>kühle Luft</span><span>Die Pünktchen zeigen, wie die Luft strömt.</span></p>
+          <p><b>Nach der Landung flackert die Flamme kurz auf:</b> Während des Falls verdampft weiter Wachs, verbrennt aber kaum. Sobald die Schwerkraft zurück ist, strömt frische Luft nach und der angesammelte Wachsdampf verbrennt auf einmal.</p>
           <p>Dauert die Schwerelosigkeit lange, kann die Kerze sogar ausgehen, weil zu wenig Sauerstoff nachkommt.</p>
         </section>
         <section class="pane" data-t="Wasser" data-v="cap" hidden>
@@ -348,7 +349,7 @@ cap.add(camIn); camIn.position.set(0, -0.08, -0.1);
 
 // Federwaage: Feder mit 100-g-Gewicht an der Decke der Kapsel
 const SPZ = 0.085, SP_TOP = CAP_H / 2 - 0.02, SP_L0 = 0.035, SP_W = 14, SP_ZETA = 0.45;
-const SP_EARTH = G / (SP_W * SP_W), SP_MAX = 0.11;   // Dehnung auf der Erde: 5 cm
+const SP_EARTH = G / (SP_W * SP_W), SP_MAX = 0.085;   // Dehnung auf der Erde: 5 cm
 mesh(new THREE.BoxGeometry(0.03, 0.006, 0.02), M.dark, cap, 0, SP_TOP - 0.003, SPZ);
 const brass = new THREE.MeshStandardMaterial({ color: 0xd9a443, metalness: 0.6, roughness: 0.3 });
 const coils = Array.from({ length: 11 }, () => { const c = mesh(new THREE.TorusGeometry(0.008, 0.0013, 6, 20), M.metal, cap, 0, 0, SPZ); c.rotation.x = Math.PI / 2 - 0.25; return c; });
@@ -364,17 +365,17 @@ airGeo.setAttribute('position', new THREE.BufferAttribute(airPos, 3));
 airGeo.setAttribute('color', new THREE.BufferAttribute(airCol, 3));
 const dotC = document.createElement('canvas'); dotC.width = dotC.height = 32;
 { const c = dotC.getContext('2d'); c.fillStyle = '#fff'; c.beginPath(); c.arc(16, 16, 14, 0, 7); c.fill(); }
-const airPts = new THREE.Points(airGeo, new THREE.PointsMaterial({ size: 0.0038, vertexColors: true, map: new THREE.CanvasTexture(dotC), alphaTest: 0.5 }));
-airPts.frustumCulled = false; cap.add(airPts);
+const airPts = new THREE.Points(airGeo, new THREE.PointsMaterial({ size: 0.0075, vertexColors: true, map: new THREE.CanvasTexture(dotC), alphaTest: 0.5 }));
+airPts.frustumCulled = false; airPts.layers.set(1); cap.add(airPts);
 function airSpawn(i, anywhere) {
   air.a[i] = Math.random() * Math.PI * 2; air.h[i] = 0;
   air.r[i] = anywhere ? 0.017 + Math.random() * (AIR_R - 0.017) : AIR_R * (0.55 + 0.45 * Math.random());
   air.y[i] = anywhere ? AIR_Y0 + Math.random() * (AIR_Y1 - AIR_Y0) : AIR_Y0 + Math.random() * 0.07;
 }
 for (let i = 0; i < AIR_N; i++) airSpawn(i, true);
-const hotC = new THREE.Color(0xff8c26), coldC = new THREE.Color(0x73b3ff), mixC = new THREE.Color();
+const hotC = new THREE.Color(0xff8c26), coldC = new THREE.Color(0xa8d4ff), mixC = new THREE.Color();
 function airStep(dt, w) {
-  const FY = WICK + 0.012, k = 1 - w, jit = 0.006 * Math.sqrt(dt), cool = Math.exp(-dt / 0.5);
+  const FY = WICK + 0.012, k = 1 - w, jit = 0.006 * Math.sqrt(dt), cool = Math.exp(-dt / 1.4);
   for (let i = 0; i < AIR_N; i++) {
     let r = air.r[i], y = air.y[i];
     const near = Math.exp(-r / 0.014);
@@ -385,7 +386,7 @@ function airStep(dt, w) {
     if (y < WICK - 0.005 && r < 0.017) r = 0.017;
     r = Math.max(0.002, r);
     const d = Math.hypot(r, y - FY);
-    air.h[i] = Math.max(air.h[i] * cool, Math.exp(-d / 0.01));
+    air.h[i] = Math.max(air.h[i] * cool, Math.exp(-d / 0.013));
     if (y > AIR_Y1 || r > AIR_R + 0.012 || y < AIR_Y0 - 0.005) { airSpawn(i, false); r = air.r[i]; y = air.y[i]; }
     air.r[i] = r; air.y[i] = y;
   }
@@ -463,10 +464,10 @@ function updateLabels(W, Hh, b) {
 }
 
 /* ---------- Simulation ---------- */
-const S = { phase: 'ready', t: 0, y: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, clock: 0, sx: SP_EARTH, sv: 0 };
+const S = { phase: 'ready', t: 0, y: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, clock: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 };
 let speed = 1;
 function reset() {
-  Object.assign(S, { phase: 'ready', t: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, sx: SP_EARTH, sv: 0 });
+  Object.assign(S, { phase: 'ready', t: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 });
   S.y = capStartY();
   $('drop').textContent = 'Fallen lassen';
 }
@@ -479,9 +480,11 @@ function step(dt) {
   S.clock += dt;
   if (S.phase === 'falling') {
     S.t += dt; S.v = G * S.t; S.y = capStartY() - 0.5 * G * S.t * S.t;
+    S.fuel = Math.min(1, S.fuel + dt / 0.6);   // Wachsdampf sammelt sich um den Docht
     if (S.y - CAP_H / 2 <= CUSH_TOP) {
       S.tFree = Math.sqrt(2 * H / G); S.t = S.tFree; S.v = G * S.tFree;
       S.y = CUSH_TOP + CAP_H / 2; S.aLand = S.v * S.v / (2 * D_BRAKE); S.phase = 'landing';
+      S.flare = S.fuel; S.fuel = 0;               // frische Luft: der Dampf verbrennt auf einmal
     }
   } else if (S.phase === 'landing') {
     S.v -= S.aLand * dt; S.y -= Math.max(S.v, 0) * dt;
@@ -490,6 +493,7 @@ function step(dt) {
     const rest = CUSH_TOP + CAP_H / 2 - 0.012;
     S.y += (rest - S.y) * (1 - Math.exp(-dt / 0.08));
   }
+  if (S.phase !== 'falling') S.flare *= Math.exp(-dt / 0.3);
   S.comp = Math.max(0, CUSH_TOP + CAP_H / 2 - S.y);
   const zero = S.phase === 'falling';
   S.w += ((zero ? 1 : 0) - S.w) * (1 - Math.exp(-dt / (zero ? 0.16 : 0.07)));
@@ -504,7 +508,7 @@ function step(dt) {
 }
 
 /* ---------- Anzeige ---------- */
-const orange = new THREE.Color(0xffa63a), blue = new THREE.Color(0x3f86ff), core = new THREE.Color(0xfff1b8), coreB = new THREE.Color(0x9cc9ff);
+const orange = new THREE.Color(0xffa63a), blue = new THREE.Color(0x3f86ff), core = new THREE.Color(0xfff1b8), coreB = new THREE.Color(0x9cc9ff), flareC = new THREE.Color(0xffe27a);
 let lastStatus = '';
 function applyState() {
   cap.position.y = S.y;
@@ -512,11 +516,13 @@ function applyState() {
   const w = S.w, ft = S.clock;
   const flick = (1 - w) * (0.07 * Math.sin(ft * 23) + 0.04 * Math.sin(ft * 41 + 1.3));
   for (const f of [fOut, fIn]) { f.morphTargetInfluences[0] = w; }
-  fOut.scale.set(FS, FS * (1 + flick), FS); fIn.scale.set(FS * 0.55, FS * 0.6 * (1 + flick), FS * 0.55);
+  const fl = S.flare, fx = 1 + 0.3 * fl, fy = 1 + 0.85 * fl;
+  fOut.scale.set(FS * fx, FS * fy * (1 + flick), FS * fx); fIn.scale.set(FS * 0.55 * fx, FS * 0.6 * fy * (1 + flick), FS * 0.55 * fx);
   fOut.position.x = CX + (1 - w) * 0.0012 * Math.sin(ft * 13);
-  fOut.material.color.copy(orange).lerp(blue, w); fOut.material.opacity = 0.85 - 0.2 * w;
+  fOut.material.color.copy(orange).lerp(blue, w).lerp(flareC, Math.min(1, fl * 0.5)); fOut.material.opacity = Math.min(1, 0.85 - 0.2 * w + 0.15 * fl);
   fIn.material.color.copy(core).lerp(coreB, w); fIn.material.opacity = 0.9 - 0.6 * w;
-  fLight.color.copy(fOut.material.color); fLight.intensity = 0.006 - 0.004 * w;
+  fLight.color.copy(fOut.material.color); fLight.intensity = 0.006 - 0.004 * w + 0.014 * fl;
+  labs.cand.text = fl > 0.15 ? 'Kerze: flackert auf!' : 'Kerze';
   cwater.scale.y = Math.max(0.001, S.lvl);
 
   const L = SP_L0 + S.sx;
@@ -617,7 +623,7 @@ ro.observe(stage);
 const look = new THREE.Vector3();
 let last = performance.now();
 function frame(now) {
-  const dtReal = Math.min(0.05, (now - last) / 1000); last = now;
+  const dtReal = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
   let simDt = dtReal * speed;
   airStep(dtReal * speed, S.w);
   while (simDt > 1e-6) { const h = Math.min(simDt, 1 / 480); step(h); simDt -= h; }
@@ -629,6 +635,7 @@ function frame(now) {
   const tY = (towerTop * 0.56) * (1 - V.b) + (S.y - 0.07) * V.b;
   const r = ((towerTop + 1.1) / 0.68 * fit * (1 - V.b) + 0.72 * V.b) * V.zoom;
   const frameOn = V.b < 0.5;
+  if (!frameOn) ghosts.forEach(g => g.visible = false);
   struts.forEach(s => s.visible = frameOn); rings.forEach(r => r.visible = frameOn);
   camera.position.set(r * Math.sin(V.phi) * Math.sin(V.theta), tY + r * Math.cos(V.phi), r * Math.sin(V.phi) * Math.cos(V.theta));
   camera.lookAt(0, tY, 0);
