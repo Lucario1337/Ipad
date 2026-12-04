@@ -84,6 +84,11 @@ h1,h2,h3,.num,.btn,.tab{font-family:"Barlow Semi Condensed",Barlow,system-ui,san
 .speed button{min-height:44px;padding:0 11px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .speed button:last-child{border-right:0}
 .speed button[aria-pressed=true]{background:var(--panel2);color:var(--zero)}
+.side-speed{margin-top:10px}
+.side-speed button{flex:1;font-size:16px}
+.ghost.slomo{width:100%;margin-top:8px;border-color:var(--zero);color:var(--zero)}
+.tspeed{font-size:14px;color:var(--soft);white-space:nowrap}
+.tspeed.slow{color:var(--zero);font-weight:600}
 .side{display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding-right:2px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
 .btn{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--flame);color:#2a1300;font-size:28px;font-weight:700;cursor:pointer}
@@ -195,17 +200,19 @@ tr.me td{color:var(--zero);font-weight:600}
       <button class="ib" id="tFwd" aria-label="0,05 Sekunden vor" title="0,05 s vor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
       <div class="scrub"><div class="zone" id="zone" title="schwerelos"></div><div class="mark" id="mark" title="Landung"></div><input type="range" id="scr" min="0" max="1.34" step="0.01" value="0" aria-label="Zeitpunkt"></div>
       <div class="tt" id="tt">0,00 s</div>
-      <div class="speed" role="group" aria-label="Tempo">
-        <button data-s="1" aria-pressed="true">Echtzeit</button>
-        <button data-s="0.25" aria-pressed="false">Zeitlupe ×4</button>
-        <button data-s="0.1" aria-pressed="false">×10</button>
-      </div>
+      <div class="tspeed" id="tSpeed">Echtzeit</div>
     </div>
   </section>
 
   <aside class="side">
     <div class="card">
       <button class="btn" id="drop">Fallen lassen</button>
+      <div class="speed side-speed" role="group" aria-label="Tempo">
+        <button data-s="1" aria-pressed="true">Echtzeit</button>
+        <button data-s="0.25" aria-pressed="false">Zeitlupe ×4</button>
+        <button data-s="0.1" aria-pressed="false">Zeitlupe ×10</button>
+      </div>
+      <button class="ghost slomo" id="slomo">In Zeitlupe fallen lassen (×10)</button>
       <div class="hset">
         <span class="lbl">Fallhöhe</span>
         <div class="hrow">
@@ -768,13 +775,18 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); V.zoom = clamp(V.zoo
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 $('drop').addEventListener('click', drop);
+$('slomo').addEventListener('click', () => { setSpeed(0.1); drop(); });
 $('tPlay').addEventListener('click', togglePlay);
 $('tReset').addEventListener('click', () => { reset(); paused = false; });
 $('tBack').addEventListener('click', () => goTo(S.tt - 0.05));
 $('tFwd').addEventListener('click', () => goTo(S.tt + 0.05));
 $('scr').addEventListener('input', e => goTo(+e.target.value));
 const spBtns = [...document.querySelectorAll('.speed button')];
-function setSpeed(v) { speed = v; spBtns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === v)); }
+function setSpeed(v) {
+  speed = v; spBtns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === v));
+  $('tSpeed').textContent = v === 1 ? 'Echtzeit' : v === 0.25 ? 'Zeitlupe ×4' : 'Zeitlupe ×10';
+  $('tSpeed').classList.toggle('slow', v !== 1);
+}
 spBtns.forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.s)));
 function setH(h) { H = Math.round(Math.max(0.5, Math.min(3, h)) * 10) / 10; layout(); reset(); paused = false; }
 $('hgt').addEventListener('input', e => setH(+e.target.value));
