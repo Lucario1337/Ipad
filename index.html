@@ -32,6 +32,14 @@ h1,h2,h3,.num,.btn,.tab{font-family:"Barlow Semi Condensed",Barlow,system-ui,san
 .lab::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(8,20,38,.7);flex:none}
 .lab span{background:rgba(8,20,38,.78);border:1px solid var(--line);padding:2px 9px;border-radius:8px}
 .lab.hide{display:none}
+.lab.left{flex-direction:row-reverse}
+.lab.time::before{background:var(--zero)}
+.lab.time span{color:var(--zero);border-color:#2d5d8a}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:16px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot.hot{background:#ff8c26}.dot.cold{background:#73b3ff}
+.m .sub{display:block;margin-top:6px;font-size:16px;color:var(--ink)}
+.m .sub b{font-variant-numeric:tabular-nums}
 .status{position:absolute;top:14px;left:14px;padding:8px 14px;border-radius:12px;font:700 20px/1.2 "Barlow Semi Condensed",system-ui,sans-serif;background:rgba(8,20,38,.82);border:1px solid var(--line);transition:background-color .2s,color .2s}
 .status.zero{background:var(--zero);color:#04223d;border-color:var(--zero)}
 .status.hit{background:var(--hit);color:#2b0500;border-color:var(--hit)}
@@ -111,6 +119,7 @@ tr.me td{color:var(--zero);font-weight:600}
       <button class="chip" id="vAll" aria-pressed="true">Gesamtansicht</button>
       <button class="chip" id="vCap" aria-pressed="false">Kapsel nah</button>
       <button class="chip" id="tLab" aria-pressed="true">Beschriftung</button>
+      <button class="chip" id="tStr" aria-pressed="true">Zeitmarken</button>
       <button class="chip" id="tCam" aria-pressed="true">Kamera-Bild</button>
     </div>
     <div id="inset"><div class="cap"><i></i>Funkkamera in der Kapsel</div><div class="tc" id="insetT">0,00 s</div></div>
@@ -137,7 +146,7 @@ tr.me td{color:var(--zero);font-weight:600}
       <div class="m"><small>Fallstrecke</small><div class="num" id="rS">0,00<u>m</u></div></div>
       <div class="m"><small>Geschwindigkeit</small><div class="num" id="rV">0,0<u>m/s</u></div></div>
       <div class="m"><small>in km/h</small><div class="num" id="rK">0<u>km/h</u></div></div>
-      <div class="m wide"><small id="gTxt">Schwerkraft, die man in der Kapsel spürt</small><div class="num" id="rG">1,0<u>g</u></div><div class="bar"><i id="gBar"></i></div></div>
+      <div class="m wide"><small id="gTxt">Schwerkraft, die man in der Kapsel spürt</small><div class="num" id="rG">1,0<u>g</u></div><div class="bar"><i id="gBar"></i></div><span class="sub">Federwaage in der Kapsel zeigt: <b id="wRead">100 g</b></span></div>
     </div>
 
     <div class="card">
@@ -152,10 +161,11 @@ tr.me td{color:var(--zero);font-weight:600}
             <li>Weil alles so schnell geht, schaut man das Video danach in <b>Zeitlupe</b> an.</li>
           </ul>
         </section>
-        <section class="pane" data-t="Warum schwerelos?" data-v="all" hidden>
+        <section class="pane" data-t="Warum schwerelos?" data-v="cap" hidden>
           <h2>Warum ist es in der Kapsel schwerelos?</h2>
           <p>Die Schwerkraft ist nicht weg, denn die Erde zieht die Kapsel ja nach unten. Deshalb fällt sie!</p>
           <p><b>Aber: Alles fällt gleich schnell.</b> Kapsel, Kerze und Wasser fallen zusammen. Nichts drückt mehr auf den Boden der Kapsel, nichts zieht nach unten. Für alles in der Kapsel ist es so, als gäbe es keine Schwerkraft.</p>
+          <p><b>Schau auf die Federwaage</b> oben in der Kapsel: Auf der Erde zieht das 100-g-Gewicht die Feder lang. Im Fall zieht es nicht mehr, denn Waage und Gewicht fallen gleich schnell. Die Feder springt zusammen und die Waage zeigt <b>0 g</b>.</p>
           <p>Das nennt man <b>freien Fall</b>. Du kennst es vom Sprung vom Sprungbrett: Für einen Moment fühlst du dich ganz leicht.</p>
         </section>
         <section class="pane" data-t="Rechnung" data-v="all" hidden>
@@ -164,6 +174,7 @@ tr.me td{color:var(--zero);font-weight:600}
           <p class="f">h = ½ · g · t² &nbsp;→&nbsp; t = √(2 · h / g)</p>
           <p class="f" id="calc">t = √(2 · 2,0 m / 9,81 m/s²) ≈ 0,64 s</p>
           <p id="calcV">Am Ende ist die Kapsel ca. 6,3 m/s schnell, also etwa 23 km/h.</p>
+          <p>Die <b style="color:var(--zero)">blauen Zeitmarken</b> am Turm zeigen, wo die Kapsel nach 0,1 s, 0,2 s, 0,3 s … war. Die Abstände werden immer größer, weil die Kapsel immer schneller wird.</p>
           <p><b>Überraschung:</b> Doppelte Zeit braucht <b>vierfache</b> Höhe. Für 1,28 s Schwerelosigkeit bräuchte man schon einen 8 m hohen Turm.</p>
         </section>
         <section class="pane" data-t="Kerze" data-v="cap" hidden>
@@ -172,6 +183,8 @@ tr.me td{color:var(--zero);font-weight:600}
             <div class="earth"><h3>Auf der Erde</h3>Heiße Luft ist leichter und steigt nach oben. Von unten strömt frische Luft mit Sauerstoff nach. Die Flamme wird <b>lang, spitz und gelb</b>.</div>
             <div class="zerog"><h3>Schwerelos</h3>Ohne Schwerkraft steigt heiße Luft nicht auf. Sauerstoff kommt nur langsam von allen Seiten. Die Flamme wird <b>rund, kleiner und bläulich</b>.</div>
           </div>
+          <p class="key"><span><span class="dot hot"></span>heiße Luft</span><span><span class="dot cold"></span>kühle Luft</span><span>Die Pünktchen zeigen, wie die Luft strömt.</span></p>
+          <p><b>Nach der Landung flackert die Flamme kurz auf:</b> Während des Falls verdampft weiter Wachs, verbrennt aber kaum. Sobald die Schwerkraft zurück ist, strömt frische Luft nach und der angesammelte Wachsdampf verbrennt auf einmal.</p>
           <p>Dauert die Schwerelosigkeit lange, kann die Kerze sogar ausgehen, weil zu wenig Sauerstoff nachkommt.</p>
         </section>
         <section class="pane" data-t="Wasser" data-v="cap" hidden>
@@ -332,6 +345,69 @@ const camBody = mesh(new THREE.BoxGeometry(0.03, 0.025, 0.022), M.dark, cap, 0, 
 mesh(cyl(0.008, 0.008, 0.012, 16).rotateX(Math.PI / 2), M.metal, cap, 0, -0.075, -0.106);
 cap.add(camIn); camIn.position.set(0, -0.08, -0.1);
 
+// Federwaage: Feder mit 100-g-Gewicht an der Decke der Kapsel
+const SPZ = 0.085, SP_TOP = CAP_H / 2 - 0.02, SP_L0 = 0.035, SP_W = 14, SP_ZETA = 0.45;
+const SP_EARTH = G / (SP_W * SP_W), SP_MAX = 0.085;   // Dehnung auf der Erde: 5 cm
+mesh(new THREE.BoxGeometry(0.03, 0.006, 0.02), M.dark, cap, 0, SP_TOP - 0.003, SPZ);
+const brass = new THREE.MeshStandardMaterial({ color: 0xd9a443, metalness: 0.6, roughness: 0.3 });
+const coils = Array.from({ length: 11 }, () => { const c = mesh(new THREE.TorusGeometry(0.008, 0.0013, 6, 20), M.metal, cap, 0, 0, SPZ); c.rotation.x = Math.PI / 2 - 0.25; return c; });
+const weight = mesh(cyl(0.012, 0.012, 0.022, 24), brass, cap, 0, 0, SPZ);
+const hook = mesh(cyl(0.0012, 0.0012, 0.008, 6), M.metal, cap, 0, 0, SPZ);
+
+// Luft um die Kerze: Pünktchen zeigen die Strömung (orange = heiß, blau = kühl)
+const AIR_N = 170, AIR_R = 0.05, AIR_Y0 = FLOOR + 0.008, AIR_Y1 = CAP_H / 2 - 0.035;
+const air = { r: new Float32Array(AIR_N), a: new Float32Array(AIR_N), y: new Float32Array(AIR_N), h: new Float32Array(AIR_N) };
+const airPos = new Float32Array(AIR_N * 3), airCol = new Float32Array(AIR_N * 3);
+const airGeo = new THREE.BufferGeometry();
+airGeo.setAttribute('position', new THREE.BufferAttribute(airPos, 3));
+airGeo.setAttribute('color', new THREE.BufferAttribute(airCol, 3));
+const dotC = document.createElement('canvas'); dotC.width = dotC.height = 32;
+{ const c = dotC.getContext('2d'); c.fillStyle = '#fff'; c.beginPath(); c.arc(16, 16, 14, 0, 7); c.fill(); }
+const airPts = new THREE.Points(airGeo, new THREE.PointsMaterial({ size: 0.0075, vertexColors: true, map: new THREE.CanvasTexture(dotC), alphaTest: 0.5 }));
+airPts.frustumCulled = false; airPts.layers.set(1); cap.add(airPts);
+function airSpawn(i, anywhere) {
+  air.a[i] = Math.random() * Math.PI * 2; air.h[i] = 0;
+  air.r[i] = anywhere ? 0.017 + Math.random() * (AIR_R - 0.017) : AIR_R * (0.55 + 0.45 * Math.random());
+  air.y[i] = anywhere ? AIR_Y0 + Math.random() * (AIR_Y1 - AIR_Y0) : AIR_Y0 + Math.random() * 0.07;
+}
+for (let i = 0; i < AIR_N; i++) airSpawn(i, true);
+const hotC = new THREE.Color(0xff8c26), coldC = new THREE.Color(0xa8d4ff), mixC = new THREE.Color();
+function airStep(dt, w) {
+  const FY = WICK + 0.012, k = 1 - w, jit = 0.006 * Math.sqrt(dt), cool = Math.exp(-dt / 1.4);
+  for (let i = 0; i < AIR_N; i++) {
+    let r = air.r[i], y = air.y[i];
+    const near = Math.exp(-r / 0.014);
+    const vy = 0.012 + 0.13 * near * (y > FY - 0.025 ? 1 : 0.35);   // heiße Luft steigt auf
+    const vr = y < FY ? -0.028 : 0.014;                              // unten strömt Luft nach
+    y += vy * k * dt + (Math.random() - 0.5) * jit;
+    r += vr * k * dt + (Math.random() - 0.5) * jit;
+    if (y < WICK - 0.005 && r < 0.017) r = 0.017;
+    r = Math.max(0.002, r);
+    const d = Math.hypot(r, y - FY);
+    air.h[i] = Math.max(air.h[i] * cool, Math.exp(-d / 0.013));
+    if (y > AIR_Y1 || r > AIR_R + 0.012 || y < AIR_Y0 - 0.005) { airSpawn(i, false); r = air.r[i]; y = air.y[i]; }
+    air.r[i] = r; air.y[i] = y;
+  }
+}
+function airDraw() {
+  for (let i = 0; i < AIR_N; i++) {
+    airPos[i * 3] = CX + air.r[i] * Math.cos(air.a[i]); airPos[i * 3 + 1] = air.y[i]; airPos[i * 3 + 2] = EZ + air.r[i] * Math.sin(air.a[i]);
+    mixC.copy(coldC).lerp(hotC, Math.min(1, air.h[i] * 1.4));
+    airCol[i * 3] = mixC.r; airCol[i * 3 + 1] = mixC.g; airCol[i * 3 + 2] = mixC.b;
+  }
+  airGeo.attributes.position.needsUpdate = true; airGeo.attributes.color.needsUpdate = true;
+}
+
+// Zeitmarken: wo war die Kapsel nach 0,1 s, 0,2 s, ...?
+const ghostMat = new THREE.MeshBasicMaterial({ color: 0x6cc4ff, transparent: true, opacity: 0.1, depthWrite: false });
+const ghostLine = new THREE.LineBasicMaterial({ color: 0x8fd3ff, transparent: true, opacity: 0.9 });
+const ghostGeo = cyl(CAP_R, CAP_R, CAP_H, 32), ghostEdges = new THREE.EdgesGeometry(ghostGeo, 20);
+const ghosts = Array.from({ length: 9 }, (_, k) => {
+  const g = new THREE.Group(); g.add(new THREE.Mesh(ghostGeo, ghostMat), new THREE.LineSegments(ghostEdges, ghostLine));
+  g.traverse(o => o.layers.set(1)); g.visible = false; g.userData.t = (k + 1) / 10; scene.add(g); return g;
+});
+let showStrobe = true;
+
 /* ---------- Höhe anpassen ---------- */
 function layout() {
   towerTop = CUSH_TOP + H + CAP_H + 0.08;
@@ -354,10 +430,10 @@ function layout() {
 
 /* ---------- Beschriftungen ---------- */
 const labs = {};
-function addLab(key, text, where, local, mode) {
-  const el = document.createElement('div'); el.className = 'lab'; el.innerHTML = '<span></span>';
+function addLab(key, text, where, local, mode, cls = '', cond = null) {
+  const el = document.createElement('div'); el.className = 'lab ' + cls; el.innerHTML = '<span></span>';
   $('labels').append(el);
-  labs[key] = { el, where, local, mode, text, shown: '' };
+  labs[key] = { el, where, local, mode, text, shown: '', left: cls.includes('left'), cond };
 }
 addLab('mag', 'Elektromagnet (Auslöser)', () => [0.06, towerTop - 0.02, 0], false, 'all');
 addLab('cap', 'Fallkapsel', () => [CAP_R + 0.01, 0.05, 0], true, 'all');
@@ -366,28 +442,30 @@ addLab('cush', 'Landekissen', () => [0.18, BASE_H + CUSH_H * 0.6, 0], false, 'al
 addLab('cand', 'Kerze', () => [CX - 0.016, FLOOR + 0.03, EZ], true, 'cap');
 addLab('wat', 'Wasser mit Kapillare', () => [WX + 0.032, FLOOR + 0.05, EZ], true, 'cap');
 addLab('cam', 'Funkkamera', () => [0.016, -0.06, -0.122], true, 'cap');
+addLab('spr', 'Federwaage', () => [0.016, SP_TOP - 0.03, SPZ], true, 'cap');
+ghosts.forEach((g, k) => addLab('g' + k, '', () => [-0.2, g.position.y - CAP_H / 2, 0], false, 'all', 'left time', () => g.visible));
 let showLabs = true;
 const tmp = new THREE.Vector3();
 function updateLabels(W, Hh, b) {
   for (const L of Object.values(labs)) {
-    const on = showLabs && (L.mode === 'cap' ? b > 0.6 : b < 0.4);
+    const on = showLabs && (L.mode === 'cap' ? b > 0.6 : b < 0.4) && (!L.cond || L.cond());
     if (on) {
       tmp.fromArray(L.where());
       if (L.local) cap.localToWorld(tmp);
       tmp.project(camera);
       const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1;
       L.el.classList.toggle('hide', !vis);
-      if (vis) L.el.style.transform = `translate(${((tmp.x + 1) / 2 * W - 4).toFixed(1)}px,${((1 - tmp.y) / 2 * Hh - 12).toFixed(1)}px)`;
+      if (vis) L.el.style.transform = `translate(${((tmp.x + 1) / 2 * W + (L.left ? 4 : -4)).toFixed(1)}px,${((1 - tmp.y) / 2 * Hh - 12).toFixed(1)}px)` + (L.left ? ' translateX(-100%)' : '');
     } else L.el.classList.add('hide');
     if (L.shown !== L.text) { L.el.firstChild.textContent = L.text; L.shown = L.text; }
   }
 }
 
 /* ---------- Simulation ---------- */
-const S = { phase: 'ready', t: 0, y: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, clock: 0 };
+const S = { phase: 'ready', t: 0, y: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, clock: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 };
 let speed = 1;
 function reset() {
-  Object.assign(S, { phase: 'ready', t: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0 });
+  Object.assign(S, { phase: 'ready', t: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 });
   S.y = capStartY();
   $('drop').textContent = 'Fallen lassen';
 }
@@ -400,9 +478,11 @@ function step(dt) {
   S.clock += dt;
   if (S.phase === 'falling') {
     S.t += dt; S.v = G * S.t; S.y = capStartY() - 0.5 * G * S.t * S.t;
+    S.fuel = Math.min(1, S.fuel + dt / 0.6);   // Wachsdampf sammelt sich um den Docht
     if (S.y - CAP_H / 2 <= CUSH_TOP) {
       S.tFree = Math.sqrt(2 * H / G); S.t = S.tFree; S.v = G * S.tFree;
       S.y = CUSH_TOP + CAP_H / 2; S.aLand = S.v * S.v / (2 * D_BRAKE); S.phase = 'landing';
+      S.flare = S.fuel; S.fuel = 0;               // frische Luft: der Dampf verbrennt auf einmal
     }
   } else if (S.phase === 'landing') {
     S.v -= S.aLand * dt; S.y -= Math.max(S.v, 0) * dt;
@@ -411,15 +491,22 @@ function step(dt) {
     const rest = CUSH_TOP + CAP_H / 2 - 0.012;
     S.y += (rest - S.y) * (1 - Math.exp(-dt / 0.08));
   }
+  if (S.phase !== 'falling') S.flare *= Math.exp(-dt / 0.3);
   S.comp = Math.max(0, CUSH_TOP + CAP_H / 2 - S.y);
   const zero = S.phase === 'falling';
   S.w += ((zero ? 1 : 0) - S.w) * (1 - Math.exp(-dt / (zero ? 0.16 : 0.07)));
   if (zero) S.lvl = Math.min(LVL_MAX, S.lvl + 0.085 * dt * (1 - S.lvl / (LVL_MAX * 1.15)) * 1.6);
   else S.lvl += (LVL_EARTH - S.lvl) * (1 - Math.exp(-dt / 0.06));
+  // Federwaage: Masse an Feder, gespürte Schwerkraft gEff (0 im freien Fall)
+  const gEff = zero ? 0 : S.phase === 'landing' ? G + S.aLand : G;
+  S.sv += (gEff - SP_W * SP_W * S.sx - 2 * SP_ZETA * SP_W * S.sv) * dt;
+  S.sx += S.sv * dt;
+  if (S.sx > SP_MAX) { S.sx = SP_MAX; S.sv = Math.min(0, S.sv); }
+  if (S.sx < -0.02) { S.sx = -0.02; S.sv = Math.max(0, S.sv); }
 }
 
 /* ---------- Anzeige ---------- */
-const orange = new THREE.Color(0xffa63a), blue = new THREE.Color(0x3f86ff), core = new THREE.Color(0xfff1b8), coreB = new THREE.Color(0x9cc9ff);
+const orange = new THREE.Color(0xffa63a), blue = new THREE.Color(0x3f86ff), core = new THREE.Color(0xfff1b8), coreB = new THREE.Color(0x9cc9ff), flareC = new THREE.Color(0xffe27a);
 let lastStatus = '';
 function applyState() {
   cap.position.y = S.y;
@@ -427,12 +514,35 @@ function applyState() {
   const w = S.w, ft = S.clock;
   const flick = (1 - w) * (0.07 * Math.sin(ft * 23) + 0.04 * Math.sin(ft * 41 + 1.3));
   for (const f of [fOut, fIn]) { f.morphTargetInfluences[0] = w; }
-  fOut.scale.set(FS, FS * (1 + flick), FS); fIn.scale.set(FS * 0.55, FS * 0.6 * (1 + flick), FS * 0.55);
+  const fl = S.flare, fx = 1 + 0.3 * fl, fy = 1 + 0.85 * fl;
+  fOut.scale.set(FS * fx, FS * fy * (1 + flick), FS * fx); fIn.scale.set(FS * 0.55 * fx, FS * 0.6 * fy * (1 + flick), FS * 0.55 * fx);
   fOut.position.x = CX + (1 - w) * 0.0012 * Math.sin(ft * 13);
-  fOut.material.color.copy(orange).lerp(blue, w); fOut.material.opacity = 0.85 - 0.2 * w;
+  fOut.material.color.copy(orange).lerp(blue, w).lerp(flareC, Math.min(1, fl * 0.5)); fOut.material.opacity = Math.min(1, 0.85 - 0.2 * w + 0.15 * fl);
   fIn.material.color.copy(core).lerp(coreB, w); fIn.material.opacity = 0.9 - 0.6 * w;
-  fLight.color.copy(fOut.material.color); fLight.intensity = 0.006 - 0.004 * w;
+  fLight.color.copy(fOut.material.color); fLight.intensity = 0.006 - 0.004 * w + 0.014 * fl;
+  labs.cand.text = fl > 0.15 ? 'Kerze: flackert auf!' : 'Kerze';
   cwater.scale.y = Math.max(0.001, S.lvl);
+
+  const L = SP_L0 + S.sx;
+  coils.forEach((c, i) => c.position.y = SP_TOP - 0.008 - L * i / (coils.length - 1));
+  hook.position.y = SP_TOP - 0.008 - L - 0.004;
+  weight.position.y = SP_TOP - 0.008 - L - 0.008 - 0.011;
+  const grams = Math.max(0, Math.round(100 * S.sx / SP_EARTH));
+  const wTxt = S.sx >= SP_MAX - 1e-4 ? 'Anschlag!' : grams + ' g';
+  $('wRead').textContent = wTxt;
+  labs.spr.text = 'Federwaage: ' + wTxt;
+  labs.cap.text = 'Fallkapsel · Waage ' + wTxt;
+
+  const tShow = S.phase === 'falling' ? S.t : S.phase === 'ready' ? -1 : S.tFree;
+  for (const g of ghosts) {
+    const t = g.userData.t;
+    g.visible = showStrobe && t <= tShow + 1e-9 && t < Math.sqrt(2 * H / G);
+    if (g.visible) {
+      g.position.y = capStartY() - 0.5 * G * t * t;
+      const lab = labs['g' + ghosts.indexOf(g)];
+      lab.text = `${fmt(t, 1)} s · ${fmt(0.5 * G * t * t, 2)} m`;
+    }
+  }
 
   const fallen = Math.min(H, Math.max(0, capStartY() - S.y));
   const shownT = S.phase === 'ready' ? 0 : S.phase === 'falling' ? S.t : S.tFree;
@@ -486,6 +596,7 @@ $('hgt').addEventListener('input', e => { H = +e.target.value; layout(); reset()
 $('vAll').addEventListener('click', () => setView('all'));
 $('vCap').addEventListener('click', () => setView('cap'));
 $('tLab').addEventListener('click', e => { showLabs = !showLabs; e.currentTarget.setAttribute('aria-pressed', showLabs); });
+$('tStr').addEventListener('click', e => { showStrobe = !showStrobe; e.currentTarget.setAttribute('aria-pressed', showStrobe); });
 let showCam = true;
 $('tCam').addEventListener('click', e => { showCam = !showCam; e.currentTarget.setAttribute('aria-pressed', showCam); $('inset').hidden = !showCam; });
 addEventListener('keydown', e => {
@@ -510,9 +621,11 @@ ro.observe(stage);
 const look = new THREE.Vector3();
 let last = performance.now();
 function frame(now) {
-  const dtReal = Math.min(0.05, (now - last) / 1000); last = now;
+  const dtReal = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
   let simDt = dtReal * speed;
+  airStep(dtReal * speed, S.w);
   while (simDt > 1e-6) { const h = Math.min(simDt, 1 / 480); step(h); simDt -= h; }
+  airDraw();
   applyState();
 
   V.b += (V.bT - V.b) * (1 - Math.exp(-dtReal * 3.5));
@@ -520,6 +633,7 @@ function frame(now) {
   const tY = (towerTop * 0.56) * (1 - V.b) + (S.y - 0.07) * V.b;
   const r = ((towerTop + 1.1) / 0.68 * fit * (1 - V.b) + 0.72 * V.b) * V.zoom;
   const frameOn = V.b < 0.5;
+  if (!frameOn) ghosts.forEach(g => g.visible = false);
   struts.forEach(s => s.visible = frameOn); rings.forEach(r => r.visible = frameOn);
   camera.position.set(r * Math.sin(V.phi) * Math.sin(V.theta), tY + r * Math.cos(V.phi), r * Math.sin(V.phi) * Math.cos(V.theta));
   camera.lookAt(0, tY, 0);
