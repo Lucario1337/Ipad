@@ -24,6 +24,8 @@ BEDIENUNG
   Zeitleiste unten: Start/Pause, 0,05 s vor/zurück, Schieberegler für jeden
   Zeitpunkt, Tempo (Echtzeit, Zeitlupe ×4, ×10). Blau = schwerelos, rot = Landung.
   Fallhöhe: −/+ (10 cm), Regler oder 1 m / 2 m / 3 m.
+  Ort: Erde, Mars oder Mond (dort fällt die Kapsel langsamer).
+  Messwerte stehen oben links im 3D-Bild.
   "Anzeige": Beschriftung, Kraftpfeile, Zeitmarken, Luftströmung, Kamerabild.
   Ziehen = drehen, zwei Finger / Mausrad = zoomen
   Tasten: Leertaste Start/Pause, ← → 0,05 s (mit Umschalt 0,01 s),
