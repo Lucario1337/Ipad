@@ -1,0 +1,26 @@
+MINI-FALLTURM IN 3D – Schwerelosigkeit zum Vorführen
+=====================================================
+
+Interaktives 3D-Modell des Schwerelosigkeits-Experiments (Mini-Fallturm,
+nach dem Versuch im DLR_School_Lab Köln): Eine Kapsel mit Kerze und Wasser
+fällt 2 m tief und ist dabei ca. 0,64 Sekunden schwerelos.
+
+DATEIEN
+  fallturm.html          Die Seite (braucht Internet für die 3D-Bibliothek)
+  fallturm-offline.html  Dieselbe Seite, läuft OHNE Internet (z. B. Schul-Laptop)
+  offline_bauen.py       Baut die Offline-Datei neu, wenn fallturm.html geändert wurde
+
+SO FÜHRST DU ES VOR
+  1. Seite öffnen, "Gesamtansicht": Aufbau erklären (Tab "Aufbau").
+  2. In Echtzeit "Fallen lassen": Alle sehen, wie kurz 0,64 s sind.
+  3. "Zeitlupe ×10" wählen und nochmal fallen lassen.
+     Unten links das Bild der Funkkamera: Die Flamme wird rund und blau,
+     das Wasser klettert im Röhrchen hoch.
+  4. Tabs "Warum schwerelos?", "Rechnung", "Kerze", "Wasser", "Vergleich"
+     der Reihe nach durchgehen (mit Pfeiltasten ← → am Laptop).
+     Bei "Kerze" und "Wasser" springt die Ansicht automatisch zur Kapsel.
+  5. Mit dem Regler "Fallhöhe" zeigen: doppelte Zeit braucht vierfache Höhe.
+
+BEDIENUNG
+  Ziehen = drehen, zwei Finger / Mausrad = zoomen
+  Leertaste = fallen lassen, R = zurücksetzen, 1/2/3 = Echtzeit/Zeitlupe ×4/×10
