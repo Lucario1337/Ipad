@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mini-Fallturm in 3D</title>
+<meta name="description" content="Interaktives 3D-Modell: Eine Kapsel mit Kerze und Wasser fällt 2 m tief und ist 0,64 Sekunden schwerelos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
@@ -219,11 +220,13 @@ function showTab(i) {
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(+b.dataset.i); });
 
 let THREE;
-try {
-  THREE = await import(window.THREE_LOCAL || 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
-} catch (err) {
+for (const src of [window.THREE_LOCAL, './three.module.min.js', 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js']) {
+  if (!src) continue;
+  try { THREE = await import(src); break; } catch (e) { /* nächste Quelle versuchen */ }
+}
+if (!THREE) {
   stage.insertAdjacentHTML('beforeend', '<div class="err">Das 3D-Modell konnte nicht geladen werden (keine Internetverbindung?).<br>Öffne stattdessen die Datei fallturm-offline.html.</div>');
-  throw err;
+  throw new Error('three.js nicht geladen');
 }
 
 /* ---------- Maße (Meter) ---------- */

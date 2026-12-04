@@ -1,8 +1,8 @@
-"""Baut fallturm-offline.html: fallturm.html mit eingebauter Three.js-Bibliothek.
+"""Baut fallturm-offline.html: index.html mit eingebauter Three.js-Bibliothek.
 
 Die Offline-Datei braucht kein Internet. Aufruf (im Ordner Schwerelosigkeit):
 
-    python3 offline_bauen.py pfad/zu/three.module.min.js
+    python3 offline_bauen.py three.module.min.js
 
 three.module.min.js (Version 0.170.0) gibt es z. B. mit `npm pack three@0.170.0`
 im Ordner package/build/.
@@ -13,7 +13,7 @@ import sys
 
 hier = pathlib.Path(__file__).resolve().parent
 three = pathlib.Path(sys.argv[1]).read_bytes()
-seite = (hier / "fallturm.html").read_text(encoding="utf-8")
+seite = (hier / "index.html").read_text(encoding="utf-8")
 
 b64 = base64.b64encode(three).decode("ascii")
 lader = (

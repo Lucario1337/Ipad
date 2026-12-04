@@ -6,9 +6,10 @@ nach dem Versuch im DLR_School_Lab Köln): Eine Kapsel mit Kerze und Wasser
 fällt 2 m tief und ist dabei ca. 0,64 Sekunden schwerelos.
 
 DATEIEN
-  fallturm.html          Die Seite (braucht Internet für die 3D-Bibliothek)
-  fallturm-offline.html  Dieselbe Seite, läuft OHNE Internet (z. B. Schul-Laptop)
-  offline_bauen.py       Baut die Offline-Datei neu, wenn fallturm.html geändert wurde
+  index.html             Die Seite (auch die Website auf GitHub Pages)
+  three.module.min.js    3D-Bibliothek Three.js 0.170.0 (MIT-Lizenz)
+  fallturm-offline.html  Alles in einer Datei, läuft OHNE Internet per Doppelklick
+  offline_bauen.py       Baut die Offline-Datei neu, wenn index.html geändert wurde
 
 SO FÜHRST DU ES VOR
   1. Seite öffnen, "Gesamtansicht": Aufbau erklären (Tab "Aufbau").
