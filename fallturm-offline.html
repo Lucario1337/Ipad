@@ -58,6 +58,15 @@ h1,h2,h3,.num,.btn,.tab{font-family:"Barlow Semi Condensed",Barlow,system-ui,san
 .pop label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:16px;cursor:pointer}
 .pop input{width:20px;height:20px;accent-color:var(--zero)}
 .pop p{margin:8px 0 0;color:var(--soft);font-size:14px;line-height:1.4}
+.hud{position:absolute;top:66px;left:14px;width:210px;padding:6px 12px 10px;border-radius:12px;background:rgba(8,20,38,.82);border:1px solid var(--line);pointer-events:none}
+.hud>div{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;column-gap:4px;padding:4px 0;border-bottom:1px solid var(--line)}
+.hud>div:last-child{border-bottom:0}
+.hud small{color:var(--soft);font-size:14px;line-height:1.2}
+.hud b{font:700 26px/1.1 "Barlow Semi Condensed",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.hud u{text-decoration:none;color:var(--soft);font-size:15px;min-width:30px}
+.hud .g .bar{grid-column:1/-1}
+.hud .g small:last-child{grid-column:1/-1;margin-top:5px}
+.hud em{font-style:normal;color:var(--ink);font-weight:600}
 #inset{position:absolute;left:16px;bottom:92px;border:2px solid #d8e6ff;border-radius:10px;pointer-events:none}
 #inset .cap{position:absolute;left:8px;top:6px;font:600 14px Barlow,system-ui,sans-serif;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:6px}
 #inset .cap i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4b4b;margin-right:6px;vertical-align:1px}
@@ -132,6 +141,11 @@ tr.me td{color:var(--zero);font-weight:600}
 @media (max-width:600px){
   .status{font-size:17px;padding:6px 10px;max-width:calc(100% - 28px)}
   .tr{top:56px;left:14px;right:auto}
+  .hud{top:106px;width:auto;right:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px 8px}
+  .hud>div{display:block;border:0;padding:0}
+  .hud small{font-size:12px;display:block}
+  .hud b{font-size:20px}.hud u{font-size:12px}
+  .hud .g .bar,.hud .g small:last-child{display:none}
   .vseg button,.menu summary{min-height:40px;padding:0 10px;font-size:15px}
   .pop{left:0;right:auto}
   #inset .cap{font-size:12px}
@@ -150,6 +164,12 @@ tr.me td{color:var(--zero);font-weight:600}
     <canvas id="view"></canvas>
     <div id="labels"></div>
     <div class="status" id="status">Bereit: Kapsel hängt am Magneten</div>
+    <div class="hud" id="hud" aria-live="off">
+      <div><small>Zeit im Fall</small><b id="rT">0,00</b><u>s</u></div>
+      <div><small>Fallstrecke</small><b id="rS">0,00</b><u>m</u></div>
+      <div><small>Geschwindigkeit</small><b id="rV">0,0</b><u>m/s</u></div>
+      <div class="g"><small id="gTxt">gespürte Schwerkraft</small><b id="rG">1,0</b><u>g</u><div class="bar"><i id="gBar"></i></div><small>Federwaage: <em id="wRead">100 g</em></small></div>
+    </div>
     <div class="tr">
       <div class="vseg" role="group" aria-label="Ansicht">
         <button id="vAll" aria-pressed="true">Ganzer Turm</button>
@@ -199,16 +219,14 @@ tr.me td{color:var(--zero);font-weight:600}
           <button data-h="2" aria-pressed="true">2 m (Köln)</button>
           <button data-h="3">3 m</button>
         </div>
+        <span class="lbl" style="display:block;margin-top:12px">Wo steht der Turm?</span>
+        <div class="presets" id="places">
+          <button data-g="9.81" aria-pressed="true">Erde</button>
+          <button data-g="3.71">Mars</button>
+          <button data-g="1.62">Mond</button>
+        </div>
         <p class="hres">ergibt <b id="hRes">0,64 s</b> Schwerelosigkeit</p>
       </div>
-    </div>
-
-    <div class="card meas">
-      <div class="m"><small>Zeit im freien Fall</small><div class="num" id="rT">0,00<u>s</u></div></div>
-      <div class="m"><small>Fallstrecke</small><div class="num" id="rS">0,00<u>m</u></div></div>
-      <div class="m"><small>Geschwindigkeit</small><div class="num" id="rV">0,0<u>m/s</u></div></div>
-      <div class="m"><small>in km/h</small><div class="num" id="rK">0<u>km/h</u></div></div>
-      <div class="m wide"><small id="gTxt">Schwerkraft, die man in der Kapsel spürt</small><div class="num" id="rG">1,0<u>g</u></div><div class="bar"><i id="gBar"></i></div><span class="sub">Federwaage in der Kapsel zeigt: <b id="wRead">100 g</b></span></div>
     </div>
 
     <div class="card">
@@ -234,13 +252,13 @@ tr.me td{color:var(--zero);font-weight:600}
         </section>
         <section class="pane" data-t="Rechnung" data-v="all" hidden>
           <h2>Wie lange dauert der Fall?</h2>
-          <p>Beim freien Fall wächst die Strecke mit dem Quadrat der Zeit (g = 9,81 m/s²):</p>
+          <p>Beim freien Fall wächst die Strecke mit dem Quadrat der Zeit (<span id="gName">auf der Erde: g = 9,81 m/s²</span>):</p>
           <p class="f">h = ½ · g · t² &nbsp;→&nbsp; t = √(2 · h / g)</p>
           <svg id="chart" viewBox="0 0 340 200" role="img" aria-label="Weg-Zeit-Diagramm: Die Fallstrecke wächst mit dem Quadrat der Zeit"></svg>
           <p class="f" id="calc">t = √(2 · 2,0 m / 9,81 m/s²) ≈ 0,64 s</p>
           <p id="calcV">Am Ende ist die Kapsel ca. 6,3 m/s schnell, also etwa 23 km/h.</p>
           <p>Die <b style="color:var(--zero)">blauen Zeitmarken</b> am Turm zeigen, wo die Kapsel nach 0,1 s, 0,2 s, 0,3 s … war. Die Abstände werden immer größer, weil die Kapsel immer schneller wird.</p>
-          <p><b>Überraschung:</b> Doppelte Zeit braucht <b>vierfache</b> Höhe. Für 1,28 s Schwerelosigkeit bräuchte man schon einen 8 m hohen Turm.</p>
+          <p><b>Überraschung:</b> Doppelte Zeit braucht <b>vierfache</b> Höhe. <span id="surp">Für 1,28 s Schwerelosigkeit bräuchte man schon einen 8 m hohen Turm.</span></p>
         </section>
         <section class="pane" data-t="Kerze" data-v="cap" hidden>
           <h2>Was passiert mit der Flamme?</h2>
@@ -272,6 +290,7 @@ tr.me td{color:var(--zero);font-weight:600}
             <tr><td>Raumstation ISS: sie „fällt“ ständig um die Erde herum</td><td>dauerhaft</td></tr>
           </table>
           <p>Schon 0,64 s reichen, damit sich Flamme und Wasser sichtbar verändern.</p>
+          <p><b>Probier es aus:</b> Stell oben „Mond“ ein. Dort zieht die Schwerkraft schwächer, die Kapsel fällt langsamer und ist <b>1,57 s</b> schwerelos, also mehr als doppelt so lange.</p>
         </section>
       </div>
       <div class="stnav"><button class="ghost" id="stPrev">← Zurück</button><button class="ghost next" id="stNext">Weiter →</button></div>
@@ -317,7 +336,9 @@ if (!THREE) {
 
 /* ---------- Maße (Meter) ---------- */
 const T_AFTER = 0.7;   // so lange läuft die Zeitleiste nach der Landung weiter
-const G = 9.81, CAP_H = 0.36, CAP_R = 0.14, CUSH_H = 0.15, BASE_H = 0.04, D_BRAKE = 0.12;
+const G0 = 9.81;      // Erdbeschleunigung, Maßstab für „g“
+let G = G0, place = 'der Erde';
+const CAP_H = 0.36, CAP_R = 0.14, CUSH_H = 0.15, BASE_H = 0.04, D_BRAKE = 0.12;
 const CUSH_TOP = BASE_H + CUSH_H;
 let H = 2.0, towerTop = 0;
 const capStartY = () => CUSH_TOP + H + CAP_H / 2;
@@ -413,6 +434,8 @@ const water = mesh(cyl(0.029, 0.028, WAT_H, 32), M.water, cap, WX, FLOOR + 0.003
 const ctube = mesh(cyl(0.0065, 0.0065, TUBE_T - TUBE_B, 16, true), M.glass, cap, WX, (TUBE_B + TUBE_T) / 2, EZ); ctube.renderOrder = 3;
 const cwater = mesh(unitUp(0.0055, 16), M.capw, cap, WX, TUBE_B, EZ);
 const LVL_EARTH = FLOOR + 0.003 + WAT_H + 0.016 - TUBE_B, LVL_MAX = TUBE_T - TUBE_B - 0.003;
+const lvlRest = () => Math.min(LVL_MAX, LVL_EARTH - 0.016 + 0.016 * G0 / G);   // schwächere Schwerkraft: Wasser steigt höher
+const wRest = () => 0.8 * (1 - G / G0);                                        // schwächerer Auftrieb: Flamme runder
 
 // Funkkamera
 const camBody = mesh(new THREE.BoxGeometry(0.03, 0.025, 0.022), M.dark, cap, 0, -0.075, -0.122);
@@ -421,7 +444,7 @@ cap.add(camIn); camIn.position.set(0, -0.08, -0.1);
 
 // Federwaage: Feder mit 100-g-Gewicht an der Decke der Kapsel
 const SPZ = 0.085, SP_TOP = CAP_H / 2 - 0.02, SP_L0 = 0.035, SP_W = 14, SP_ZETA = 0.45;
-const SP_EARTH = G / (SP_W * SP_W), SP_MAX = 0.085;   // Dehnung auf der Erde: 5 cm
+const SP_EARTH = G0 / (SP_W * SP_W), SP_MAX = 0.085;   // Dehnung auf der Erde: 5 cm
 mesh(new THREE.BoxGeometry(0.03, 0.006, 0.02), M.dark, cap, 0, SP_TOP - 0.003, SPZ);
 const brass = new THREE.MeshStandardMaterial({ color: 0xd9a443, metalness: 0.6, roughness: 0.3 });
 const coils = Array.from({ length: 11 }, () => { const c = mesh(new THREE.TorusGeometry(0.008, 0.0013, 6, 20), M.metal, cap, 0, 0, SPZ); c.rotation.x = Math.PI / 2 - 0.25; return c; });
@@ -476,7 +499,7 @@ function airDraw() {
 const ghostMat = new THREE.MeshBasicMaterial({ color: 0x6cc4ff, transparent: true, opacity: 0.1, depthWrite: false });
 const ghostLine = new THREE.LineBasicMaterial({ color: 0x8fd3ff, transparent: true, opacity: 0.9 });
 const ghostGeo = cyl(CAP_R, CAP_R, CAP_H, 32), ghostEdges = new THREE.EdgesGeometry(ghostGeo, 20);
-const ghosts = Array.from({ length: 9 }, (_, k) => {
+const ghosts = Array.from({ length: 16 }, (_, k) => {
   const g = new THREE.Group(); g.add(new THREE.Mesh(ghostGeo, ghostMat), new THREE.LineSegments(ghostEdges, ghostLine));
   g.traverse(o => o.layers.set(1)); g.visible = false; g.userData.t = (k + 1) / 10; scene.add(g); return g;
 });
@@ -513,7 +536,7 @@ function layout() {
   $('hVal').textContent = fmt(H, 1) + ' m';
   $('hRes').textContent = fmt(t, 2) + ' s';
   $('hgt').value = H;
-  document.querySelectorAll('.presets button').forEach(b => b.setAttribute('aria-pressed', Math.abs(+b.dataset.h - H) < 1e-6));
+  document.querySelectorAll('.presets button[data-h]').forEach(b => b.setAttribute('aria-pressed', Math.abs(+b.dataset.h - H) < 1e-6));
   $('hT').textContent = fmt(t, 2);
   const te = t + T_AFTER, fr = t / te;
   $('scr').max = te.toFixed(2);
@@ -521,7 +544,9 @@ function layout() {
   $('mark').style.left = `calc(10px + (100% - 20px) * ${fr.toFixed(4)})`;
   drawChart();
   document.querySelectorAll('.hTxt').forEach(e => e.textContent = fmt(H, 1) + ' m');
-  $('calc').textContent = `t = √(2 · ${fmt(H, 1)} m / 9,81 m/s²) ≈ ${fmt(t, 2)} s`;
+  $('calc').textContent = `t = √(2 · ${fmt(H, 1)} m / ${fmt(G, 2)} m/s²) ≈ ${fmt(t, 2)} s`;
+  $('gName').textContent = `auf ${place}: g = ${fmt(G, 2)} m/s²`;
+  $('surp').textContent = `Für ${fmt(2 * t, 2)} s Schwerelosigkeit bräuchte man schon einen ${fmt(4 * H, 1)} m hohen Turm.`;
   $('calcV').textContent = `Am Ende ist die Kapsel ca. ${fmt(v, 1)} m/s schnell, also etwa ${Math.round(v * 3.6)} km/h.`;
   labs.tube.text = `Fallstrecke ${fmt(H, 1)} m`;
 }
@@ -545,8 +570,9 @@ addLab('cand', 'Kerze', () => [CX - 0.016, FLOOR + 0.03, EZ], true, 'cap');
 addLab('wat', 'Wasser mit Kapillare', () => [WX + 0.032, FLOOR + 0.05, EZ], true, 'cap');
 addLab('cam', 'Funkkamera', () => [0.016, -0.06, -0.122], true, 'cap');
 addLab('spr', 'Federwaage', () => [0.016, SP_TOP - 0.03, SPZ], true, 'cap');
-ghosts.forEach((g, k) => addLab('g' + k, '', () => [RX + 0.02, g.position.y - CAP_H / 2, RZ], false, 'all', 'time', () => g.visible));
-let showLabs = true;
+ghosts.forEach((g, k) => addLab('g' + k, '', () => [RX + 0.02, g.position.y - CAP_H / 2, RZ], false, 'all', 'time', () => g.visible && (G > 5 || k % 2 === 1)));
+let showLabs = innerWidth >= 600;
+$('oLab').checked = showLabs;
 const tmp = new THREE.Vector3();
 function updateLabels(W, Hh, b) {
   for (const L of Object.values(labs)) {
@@ -568,7 +594,7 @@ const S = { phase: 'ready', t: 0, tt: 0, y: 0, v: 0, comp: 0, w: 0, lvl: LVL_EAR
 let speed = 1, paused = false;
 const tFreeOf = () => Math.sqrt(2 * H / G), tEnd = () => tFreeOf() + T_AFTER;
 function reset() {
-  Object.assign(S, { phase: 'ready', t: 0, tt: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 });
+  Object.assign(S, { phase: 'ready', t: 0, tt: 0, v: 0, comp: 0, w: wRest(), lvl: lvlRest(), aLand: 0, tFree: 0, sx: G / (SP_W * SP_W), sv: 0, fuel: 0, flare: 0 });
   S.y = capStartY();
 }
 function drop() { reset(); S.phase = 'falling'; paused = false; }
@@ -604,9 +630,9 @@ function step(dt) {
   if (S.phase !== 'falling') S.flare *= Math.exp(-dt / 0.3);
   S.comp = Math.max(0, CUSH_TOP + CAP_H / 2 - S.y);
   const zero = S.phase === 'falling';
-  S.w += ((zero ? 1 : 0) - S.w) * (1 - Math.exp(-dt / (zero ? 0.16 : 0.07)));
+  S.w += ((zero ? 1 : wRest()) - S.w) * (1 - Math.exp(-dt / (zero ? 0.16 : 0.07)));
   if (zero) S.lvl = Math.min(LVL_MAX, S.lvl + 0.085 * dt * (1 - S.lvl / (LVL_MAX * 1.15)) * 1.6);
-  else S.lvl += (LVL_EARTH - S.lvl) * (1 - Math.exp(-dt / 0.06));
+  else S.lvl += (lvlRest() - S.lvl) * (1 - Math.exp(-dt / 0.06));
   // Federwaage: Masse an Feder, gespürte Schwerkraft gEff (0 im freien Fall)
   const gEff = zero ? 0 : S.phase === 'landing' ? G + S.aLand : G;
   S.sv += (gEff - SP_W * SP_W * S.sx - 2 * SP_ZETA * SP_W * S.sv) * dt;
@@ -678,6 +704,7 @@ function applyState() {
   aG.visible = showForces && big;
   aU.visible = showForces && big && S.phase !== 'falling';
   upLen = S.phase === 'landing' ? A_LEN * Math.min(3, 1 + S.aLand / G) : A_LEN;
+  aG.userData.len(A_LEN * Math.max(0.3, G / G0)); aU.userData.len(S.phase === 'landing' ? upLen : A_LEN * Math.max(0.3, G / G0));
   aU.userData.len(upLen);
   labs.fG.text = S.phase === 'falling' ? 'Gewichtskraft: wirkt weiter!' : 'Gewichtskraft';
   labs.fU.text = S.phase === 'ready' ? 'Haltekraft (Magnet)' : S.phase === 'landing' ? 'Bremskraft (Kissen)' : 'Kissen trägt die Kapsel';
@@ -699,21 +726,20 @@ function applyState() {
 
   const fallen = Math.min(H, Math.max(0, capStartY() - S.y));
   const shownT = S.phase === 'ready' ? 0 : S.phase === 'falling' ? S.t : S.tFree;
-  $('rT').firstChild.textContent = fmt(shownT, 2);
+  $('rT').textContent = fmt(shownT, 2);
   $('insetT').textContent = fmt(shownT, 2) + ' s';
-  $('rS').firstChild.textContent = fmt(fallen, 2);
-  $('rV').firstChild.textContent = fmt(S.v, 1);
-  $('rK').firstChild.textContent = String(Math.round(S.v * 3.6));
-  const gIn = S.phase === 'falling' ? 0 : S.phase === 'landing' ? 1 + S.aLand / G : 1;
-  $('rG').firstChild.textContent = fmt(gIn, gIn >= 10 ? 0 : 1);
+  $('rS').textContent = fmt(fallen, 2);
+  $('rV').textContent = fmt(S.v, 1);
+  const gIn = S.phase === 'falling' ? 0 : S.phase === 'landing' ? (G + S.aLand) / G0 : G / G0;
+  $('rG').textContent = fmt(gIn, gIn >= 10 ? 0 : gIn < 1 && gIn > 0 ? 2 : 1);
   const bar = $('gBar'); bar.style.width = Math.min(100, gIn * 50) + '%';
   bar.style.backgroundColor = S.phase === 'landing' ? 'var(--hit)' : 'var(--flame)';
-  $('gTxt').textContent = S.phase === 'landing' ? 'Kurzer Ruck beim Abbremsen im Kissen' : S.phase === 'falling' ? 'Schwerelos: nichts drückt, nichts zieht nach unten' : 'Schwerkraft, die man in der Kapsel spürt';
+  $('gTxt').textContent = S.phase === 'landing' ? 'Ruck beim Bremsen' : S.phase === 'falling' ? 'schwerelos!' : 'gespürte Schwerkraft';
 
   let st, cls = '';
   if (S.phase === 'ready') st = 'Bereit: Kapsel hängt am Magneten';
   else if (S.phase === 'falling') { st = 'Schwerelos!'; cls = 'zero'; }
-  else if (S.phase === 'landing') { st = 'Landung: kurz ca. ' + Math.round(1 + S.aLand / G) + ' g'; cls = 'hit'; }
+  else if (S.phase === 'landing') { st = 'Landung: kurz ca. ' + Math.round((G + S.aLand) / G0) + ' g'; cls = 'hit'; }
   else st = `Gelandet: ${fmt(S.tFree, 2)} s schwerelos`;
   if (paused && S.phase !== 'ready') st += ' · Pause';
   if (st !== lastStatus) { const el = $('status'); el.textContent = st; el.className = 'status ' + cls; lastStatus = st; }
@@ -756,7 +782,13 @@ function setH(h) { H = Math.round(Math.max(0.5, Math.min(3, h)) * 10) / 10; layo
 $('hgt').addEventListener('input', e => setH(+e.target.value));
 $('hMinus').addEventListener('click', () => setH(H - 0.1));
 $('hPlus').addEventListener('click', () => setH(H + 0.1));
-document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => setH(+b.dataset.h)));
+document.querySelectorAll('.presets button[data-h]').forEach(b => b.addEventListener('click', () => setH(+b.dataset.h)));
+const placeBtns = [...document.querySelectorAll('#places button')];
+placeBtns.forEach(b => b.addEventListener('click', () => {
+  G = +b.dataset.g; place = b.textContent === 'Erde' ? 'der Erde' : b.textContent === 'Mond' ? 'dem Mond' : 'dem Mars';
+  placeBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+  setH(H);
+}));
 $('vAll').addEventListener('click', () => setView('all'));
 $('vCap').addEventListener('click', () => setView('cap'));
 let showCam = innerWidth >= 600;
