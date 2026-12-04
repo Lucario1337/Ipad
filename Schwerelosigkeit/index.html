@@ -35,36 +35,63 @@ h1,h2,h3,.num,.btn,.tab{font-family:"Barlow Semi Condensed",Barlow,system-ui,san
 .lab.left{flex-direction:row-reverse}
 .lab.time::before{background:var(--zero)}
 .lab.time span{color:var(--zero);border-color:#2d5d8a}
+.lab.force.g::before{background:var(--flame)}.lab.force.g span{color:var(--flame);border-color:#6a4a1e}
+.lab.force.u::before{background:var(--zero)}.lab.force.u span{color:var(--zero);border-color:#2d5d8a}
 .key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:16px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .dot.hot{background:#ff8c26}.dot.cold{background:#73b3ff}
 .m .sub{display:block;margin-top:6px;font-size:16px;color:var(--ink)}
 .m .sub b{font-variant-numeric:tabular-nums}
-.status{position:absolute;top:14px;left:14px;padding:8px 14px;border-radius:12px;font:700 20px/1.2 "Barlow Semi Condensed",system-ui,sans-serif;background:rgba(8,20,38,.82);border:1px solid var(--line);transition:background-color .2s,color .2s}
+.status{position:absolute;top:14px;left:14px;padding:8px 14px;border-radius:12px;font:700 20px/1.2 "Barlow Semi Condensed",system-ui,sans-serif;background:rgba(8,20,38,.82);border:1px solid var(--line);transition:background-color .2s,color .2s;max-width:calc(100% - 330px)}
 .status.zero{background:var(--zero);color:#04223d;border-color:var(--zero)}
 .status.hit{background:var(--hit);color:#2b0500;border-color:var(--hit)}
-.viewbtns{position:absolute;top:14px;right:14px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:60%}
-.chip{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(8,20,38,.82);color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--panel2);border-color:var(--zero);color:#fff}
-#inset{position:absolute;left:16px;bottom:16px;border:2px solid #d8e6ff;border-radius:10px;pointer-events:none}
+.tr{position:absolute;top:14px;right:14px;display:flex;gap:8px;align-items:flex-start}
+.vseg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(8,20,38,.86)}
+.vseg button{min-height:44px;padding:0 14px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
+.vseg button:last-child{border-right:0}
+.vseg button[aria-pressed=true]{background:var(--zero);color:#04223d}
+.menu{position:relative}
+.menu summary{list-style:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(8,20,38,.86);font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{border-color:var(--zero)}
+.pop{position:absolute;right:0;top:calc(100% + 6px);z-index:5;min-width:240px;padding:8px 14px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.pop label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:16px;cursor:pointer}
+.pop input{width:20px;height:20px;accent-color:var(--zero)}
+.pop p{margin:8px 0 0;color:var(--soft);font-size:14px;line-height:1.4}
+#inset{position:absolute;left:16px;bottom:92px;border:2px solid #d8e6ff;border-radius:10px;pointer-events:none}
 #inset .cap{position:absolute;left:8px;top:6px;font:600 14px Barlow,system-ui,sans-serif;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:6px}
 #inset .cap i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4b4b;margin-right:6px;vertical-align:1px}
 #inset .tc{position:absolute;right:8px;bottom:6px;font:700 18px "Barlow Semi Condensed",system-ui,sans-serif;background:rgba(0,0,0,.55);padding:0 8px;border-radius:6px}
-.hint{position:absolute;right:16px;bottom:14px;color:var(--soft);font-size:14px;text-align:right;pointer-events:none}
+.tl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 10px;background:rgba(8,20,38,.9);border:1px solid var(--line);border-radius:14px}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.ib svg{width:20px;height:20px;fill:currentColor}
+.ib.play{width:56px;border:0;background:var(--flame);color:#2a1300}
+.scrub{position:relative;flex:1 1 220px;height:44px}
+.scrub .zone{position:absolute;left:10px;top:9px;height:26px;border-radius:8px;background:rgba(108,196,255,.22);border:1px solid rgba(108,196,255,.55);font-size:13px;color:var(--zero);padding:3px 8px;overflow:hidden;white-space:nowrap;line-height:18px}
+.scrub .mark{position:absolute;top:2px;bottom:2px;width:3px;margin-left:-1px;background:var(--hit);border-radius:2px}
+.scrub input{position:absolute;left:0;top:0;width:100%;height:44px;margin:0;background:transparent;accent-color:var(--flame);cursor:pointer}
+.tt{min-width:76px;text-align:right;font:700 24px "Barlow Semi Condensed",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.speed{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.speed button{min-height:44px;padding:0 11px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.speed button:last-child{border-right:0}
+.speed button[aria-pressed=true]{background:var(--panel2);color:var(--zero)}
 .side{display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding-right:2px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
 .btn{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--flame);color:#2a1300;font-size:28px;font-weight:700;cursor:pointer}
 .btn:active{transform:translateY(1px)}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.seg{display:flex;flex:1 1 100%;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{flex:1;min-height:44px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
-.seg button:last-child{border-right:0}
-.seg button[aria-pressed=true]{background:var(--panel2);color:var(--zero)}
 .ghost{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
-label.h{display:flex;justify-content:space-between;margin-top:12px;color:var(--soft);font-size:15px}
-label.h b{color:var(--ink)}
-input[type=range]{width:100%;height:36px;accent-color:var(--zero)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--zero);outline-offset:2px}
+.hset{margin-top:12px}
+.hset .lbl{color:var(--soft);font-size:15px}
+.hrow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.hrow .ib{font:700 26px Barlow,system-ui,sans-serif}
+.hrow output{flex:1;text-align:center;font:700 34px "Barlow Semi Condensed",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.presets{display:flex;gap:6px;margin-top:8px}
+.presets button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--panel2);border-color:var(--zero);color:var(--zero)}
+.hres{margin:10px 0 0;font-size:16px;color:var(--soft)}
+.hres b{color:var(--zero);font-size:19px}
+input[type=range].hr{width:100%;height:32px;margin-top:6px;accent-color:var(--zero)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--zero);outline-offset:2px}
 .meas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .m{background:var(--panel2);border-radius:12px;padding:8px 12px}
 .m small{display:block;color:var(--soft);font-size:14px;line-height:1.25}
@@ -73,9 +100,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--zero);outline-o
 .m.wide{grid-column:1/-1}
 .bar{height:12px;border-radius:6px;background:#0a1830;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:50%;background:var(--flame);border-radius:6px;transition:width .08s,background-color .2s}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tab{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:17px;font-weight:500;cursor:pointer}
-.tab[aria-selected=true]{background:var(--zero);color:#04223d;border-color:var(--zero);font-weight:700}
+.sthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sthead span{color:var(--soft);font-size:15px;white-space:nowrap}
+.dots{display:flex;gap:6px}
+.dots button{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--soft);font:700 16px "Barlow Semi Condensed",system-ui,sans-serif;cursor:pointer}
+.dots button[aria-current=step]{background:var(--zero);border-color:var(--zero);color:#04223d}
+.stnav{display:flex;gap:8px;margin-top:6px}
+.stnav .next{background:var(--panel2);border-color:var(--zero)}
 .pane h2{margin:0 0 6px;font-size:26px;line-height:1.1}
 .pane p{margin:0 0 10px}
 .pane ul{margin:0 0 10px;padding-left:20px}
@@ -84,6 +115,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--zero);outline-o
 .pane .duo h3{margin:0 0 4px;font-size:19px}
 .earth h3{color:var(--flame)}.zerog h3{color:var(--zero)}
 .f{font:700 22px "Barlow Semi Condensed",system-ui,sans-serif;background:var(--panel2);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.link{border:0;background:none;color:var(--zero);font:600 16px Barlow,system-ui,sans-serif;padding:6px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.arr{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#chart{display:block;width:100%;height:auto;margin:0 0 8px;background:var(--panel2);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
 td,th{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 td:last-child,th:last-child{text-align:right;white-space:nowrap}
@@ -92,15 +126,16 @@ tr.me td{color:var(--zero);font-weight:600}
 .err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-size:20px}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr);height:auto}
-  .stage{height:64vh;min-height:400px}
+  .stage{height:72vh;min-height:460px}
   .side{overflow:visible}
-  .hint{display:none}
 }
 @media (max-width:600px){
-  .status{font-size:17px;padding:6px 10px}
-  .viewbtns{top:56px;left:14px;right:14px;max-width:none;justify-content:flex-start}
-  .chip{min-height:36px;padding:4px 10px;font-size:14px}
+  .status{font-size:17px;padding:6px 10px;max-width:calc(100% - 28px)}
+  .tr{top:56px;left:14px;right:auto}
+  .vseg button,.menu summary{min-height:40px;padding:0 10px;font-size:15px}
+  .pop{left:0;right:auto}
   #inset .cap{font-size:12px}
+  .tt{min-width:64px;font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){.status,.bar i{transition:none}}
 </style>
@@ -115,30 +150,57 @@ tr.me td{color:var(--zero);font-weight:600}
     <canvas id="view"></canvas>
     <div id="labels"></div>
     <div class="status" id="status">Bereit: Kapsel hängt am Magneten</div>
-    <div class="viewbtns">
-      <button class="chip" id="vAll" aria-pressed="true">Gesamtansicht</button>
-      <button class="chip" id="vCap" aria-pressed="false">Kapsel nah</button>
-      <button class="chip" id="tLab" aria-pressed="true">Beschriftung</button>
-      <button class="chip" id="tStr" aria-pressed="true">Zeitmarken</button>
-      <button class="chip" id="tCam" aria-pressed="true">Kamera-Bild</button>
+    <div class="tr">
+      <div class="vseg" role="group" aria-label="Ansicht">
+        <button id="vAll" aria-pressed="true">Ganzer Turm</button>
+        <button id="vCap" aria-pressed="false">Kapsel nah</button>
+      </div>
+      <details class="menu" id="menu">
+        <summary>Anzeige</summary>
+        <div class="pop">
+          <label><input type="checkbox" id="oLab" checked> Beschriftung</label>
+          <label><input type="checkbox" id="oFor" checked> Kraftpfeile</label>
+          <label><input type="checkbox" id="oStr" checked> Zeitmarken (alle 0,1 s)</label>
+          <label><input type="checkbox" id="oAir" checked> Luftströmung an der Kerze</label>
+          <label><input type="checkbox" id="oCam" checked> Bild der Funkkamera</label>
+          <p>Ziehen: drehen · Zwei Finger oder Mausrad: zoomen<br>Tasten: Leertaste Start/Pause · ← → Zeit · Bild↑↓ Station</p>
+        </div>
+      </details>
     </div>
     <div id="inset"><div class="cap"><i></i>Funkkamera in der Kapsel</div><div class="tc" id="insetT">0,00 s</div></div>
-    <div class="hint">Ziehen: drehen · Zwei Finger / Mausrad: zoomen<br>Leertaste: fallen lassen · R: zurück · 1/2/3: Tempo</div>
+    <div class="tl" id="tl">
+      <button class="ib" id="tReset" aria-label="Zurück zum Start" title="Zurück zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+      <button class="ib" id="tBack" aria-label="0,05 Sekunden zurück" title="0,05 s zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ib play" id="tPlay" aria-label="Start"></button>
+      <button class="ib" id="tFwd" aria-label="0,05 Sekunden vor" title="0,05 s vor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <div class="scrub"><div class="zone" id="zone" title="schwerelos"></div><div class="mark" id="mark" title="Landung"></div><input type="range" id="scr" min="0" max="1.34" step="0.01" value="0" aria-label="Zeitpunkt"></div>
+      <div class="tt" id="tt">0,00 s</div>
+      <div class="speed" role="group" aria-label="Tempo">
+        <button data-s="1" aria-pressed="true">Echtzeit</button>
+        <button data-s="0.25" aria-pressed="false">Zeitlupe ×4</button>
+        <button data-s="0.1" aria-pressed="false">×10</button>
+      </div>
+    </div>
   </section>
 
   <aside class="side">
     <div class="card">
       <button class="btn" id="drop">Fallen lassen</button>
-      <div class="row">
-        <div class="seg" role="group" aria-label="Tempo">
-          <button data-s="1" aria-pressed="true">Echtzeit</button>
-          <button data-s="0.25" aria-pressed="false">Zeitlupe ×4</button>
-          <button data-s="0.1" aria-pressed="false">Zeitlupe ×10</button>
+      <div class="hset">
+        <span class="lbl">Fallhöhe</span>
+        <div class="hrow">
+          <button class="ib" id="hMinus" aria-label="Fallhöhe 10 cm kleiner">−</button>
+          <output id="hVal">2,0 m</output>
+          <button class="ib" id="hPlus" aria-label="Fallhöhe 10 cm größer">+</button>
         </div>
-        <button class="ghost" id="reset">Zurücksetzen</button>
+        <input type="range" class="hr" id="hgt" min="0.5" max="3" step="0.1" value="2" aria-label="Fallhöhe">
+        <div class="presets">
+          <button data-h="1">1 m</button>
+          <button data-h="2" aria-pressed="true">2 m (Köln)</button>
+          <button data-h="3">3 m</button>
+        </div>
+        <p class="hres">ergibt <b id="hRes">0,64 s</b> Schwerelosigkeit</p>
       </div>
-      <label class="h" for="hgt">Fallhöhe <b id="hVal">2,0 m</b></label>
-      <input type="range" id="hgt" min="0.5" max="3" step="0.1" value="2">
     </div>
 
     <div class="card meas">
@@ -150,7 +212,7 @@ tr.me td{color:var(--zero);font-weight:600}
     </div>
 
     <div class="card">
-      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="sthead"><div class="dots" id="dots"></div><span id="stNo">1 / 6</span></div>
       <div id="panes">
         <section class="pane" data-t="Aufbau" data-v="all">
           <h2>So ist der Versuch aufgebaut</h2>
@@ -161,17 +223,20 @@ tr.me td{color:var(--zero);font-weight:600}
             <li>Weil alles so schnell geht, schaut man das Video danach in <b>Zeitlupe</b> an.</li>
           </ul>
         </section>
-        <section class="pane" data-t="Warum schwerelos?" data-v="cap" hidden>
+        <section class="pane" data-t="Warum schwerelos?" data-v="all" hidden>
           <h2>Warum ist es in der Kapsel schwerelos?</h2>
           <p>Die Schwerkraft ist nicht weg, denn die Erde zieht die Kapsel ja nach unten. Deshalb fällt sie!</p>
           <p><b>Aber: Alles fällt gleich schnell.</b> Kapsel, Kerze und Wasser fallen zusammen. Nichts drückt mehr auf den Boden der Kapsel, nichts zieht nach unten. Für alles in der Kapsel ist es so, als gäbe es keine Schwerkraft.</p>
+          <p><b>Die Pfeile am Turm zeigen es:</b> Die <span class="arr" style="background:var(--flame)"></span><b>Gewichtskraft</b> wirkt die ganze Zeit. Vor dem Start hält der Magnet mit der <span class="arr" style="background:var(--zero)"></span><b>Haltekraft</b> dagegen. Im Fall hält nichts mehr dagegen, also fällt alles zusammen.</p>
           <p><b>Schau auf die Federwaage</b> oben in der Kapsel: Auf der Erde zieht das 100-g-Gewicht die Feder lang. Im Fall zieht es nicht mehr, denn Waage und Gewicht fallen gleich schnell. Die Feder springt zusammen und die Waage zeigt <b>0 g</b>.</p>
+          <button class="link" data-goto="cap">Federwaage aus der Nähe zeigen →</button>
           <p>Das nennt man <b>freien Fall</b>. Du kennst es vom Sprung vom Sprungbrett: Für einen Moment fühlst du dich ganz leicht.</p>
         </section>
         <section class="pane" data-t="Rechnung" data-v="all" hidden>
           <h2>Wie lange dauert der Fall?</h2>
           <p>Beim freien Fall wächst die Strecke mit dem Quadrat der Zeit (g = 9,81 m/s²):</p>
           <p class="f">h = ½ · g · t² &nbsp;→&nbsp; t = √(2 · h / g)</p>
+          <svg id="chart" viewBox="0 0 340 200" role="img" aria-label="Weg-Zeit-Diagramm: Die Fallstrecke wächst mit dem Quadrat der Zeit"></svg>
           <p class="f" id="calc">t = √(2 · 2,0 m / 9,81 m/s²) ≈ 0,64 s</p>
           <p id="calcV">Am Ende ist die Kapsel ca. 6,3 m/s schnell, also etwa 23 km/h.</p>
           <p>Die <b style="color:var(--zero)">blauen Zeitmarken</b> am Turm zeigen, wo die Kapsel nach 0,1 s, 0,2 s, 0,3 s … war. Die Abstände werden immer größer, weil die Kapsel immer schneller wird.</p>
@@ -209,6 +274,7 @@ tr.me td{color:var(--zero);font-weight:600}
           <p>Schon 0,64 s reichen, damit sich Flamme und Wasser sichtbar verändern.</p>
         </section>
       </div>
+      <div class="stnav"><button class="ghost" id="stPrev">← Zurück</button><button class="ghost next" id="stNext">Weiter →</button></div>
     </div>
     <p class="foot">Vereinfachtes Modell: Maße geschätzt, ohne Luftwiderstand. Die Bremskraft im Kissen ist eine Modellrechnung.</p>
   </aside>
@@ -220,17 +286,22 @@ const $ = id => document.getElementById(id);
 const fmt = (x, d) => x.toFixed(d).replace('.', ',');
 const stage = $('stage'), canvas = $('view');
 
-/* ---------- Erklär-Stationen (Tabs) ---------- */
+/* ---------- Erklär-Stationen ---------- */
 const panes = [...document.querySelectorAll('.pane')];
-$('tabs').innerHTML = panes.map((p, i) => `<button class="tab" role="tab" data-i="${i}" aria-selected="${i === 0}">${p.dataset.t}</button>`).join('');
+$('dots').innerHTML = panes.map((p, i) => `<button data-i="${i}" title="${p.dataset.t}" aria-label="Station ${i + 1}: ${p.dataset.t}">${i + 1}</button>`).join('');
 let tabIdx = 0, setView = () => {};
 function showTab(i) {
-  tabIdx = (i + panes.length) % panes.length;
+  tabIdx = Math.max(0, Math.min(panes.length - 1, i));
   panes.forEach((p, k) => p.hidden = k !== tabIdx);
-  document.querySelectorAll('.tab').forEach((b, k) => b.setAttribute('aria-selected', k === tabIdx));
+  document.querySelectorAll('#dots button').forEach((b, k) => { if (k === tabIdx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  $('stNo').textContent = `Station ${tabIdx + 1} / ${panes.length}`;
+  $('stPrev').disabled = tabIdx === 0; $('stNext').disabled = tabIdx === panes.length - 1;
   setView(panes[tabIdx].dataset.v);
 }
-$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(+b.dataset.i); });
+$('dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(+b.dataset.i); });
+$('stPrev').addEventListener('click', () => showTab(tabIdx - 1));
+$('stNext').addEventListener('click', () => showTab(tabIdx + 1));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => setView(b.dataset.goto)));
 
 let THREE;
 for (const src of [window.THREE_LOCAL, './three.module.min.js', 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js']) {
@@ -243,6 +314,7 @@ if (!THREE) {
 }
 
 /* ---------- Maße (Meter) ---------- */
+const T_AFTER = 0.7;   // so lange läuft die Zeitleiste nach der Landung weiter
 const G = 9.81, CAP_H = 0.36, CAP_R = 0.14, CUSH_H = 0.15, BASE_H = 0.04, D_BRAKE = 0.12;
 const CUSH_TOP = BASE_H + CUSH_H;
 let H = 2.0, towerTop = 0;
@@ -408,6 +480,22 @@ const ghosts = Array.from({ length: 9 }, (_, k) => {
 });
 let showStrobe = true;
 
+// Kraftpfeile: Gewichtskraft (orange) wirkt immer, Gegenkraft (blau) nur, wenn etwas hält oder bremst
+function makeArrow(color, rad) {
+  const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color });
+  const shaft = new THREE.Mesh(unitUp(rad, 12), mat), head = new THREE.Mesh(new THREE.ConeGeometry(rad * 2.6, rad * 5, 16).translate(0, rad * 2.5, 0), mat);
+  g.add(shaft, head); g.traverse(o => o.layers.set(1));
+  g.userData.len = len => { const hl = rad * 5, sl = Math.max(0.0001, len - hl); shaft.scale.y = sl; head.position.y = sl; };
+  return g;
+}
+const AX = -0.3, A_LEN = 0.38;
+const aG = makeArrow(0xffad47, 0.012); aG.position.set(AX, 0, 0); aG.rotation.z = Math.PI; aG.userData.len(A_LEN);
+const aU = makeArrow(0x6cc4ff, 0.012); aU.position.set(AX + 0.05, 0, 0);
+const kG = makeArrow(0xffad47, 0.0016); kG.rotation.z = Math.PI; kG.userData.len(0.035);
+const kF = makeArrow(0x6cc4ff, 0.0016);
+cap.add(aG, aU, kG, kF);
+let showForces = true, upLen = A_LEN, fLen = 0.035;
+
 /* ---------- Höhe anpassen ---------- */
 function layout() {
   towerTop = CUSH_TOP + H + CAP_H + 0.08;
@@ -421,7 +509,15 @@ function layout() {
   for (let s = 0; s <= H + 1e-6; s += 0.5) mesh(new THREE.BoxGeometry(Number.isInteger(s) ? 0.06 : 0.035, 0.006, 0.006), M.tick, ruler, RX, CUSH_TOP + s, RZ);
   const t = Math.sqrt(2 * H / G), v = G * t;
   $('hVal').textContent = fmt(H, 1) + ' m';
+  $('hRes').textContent = fmt(t, 2) + ' s';
+  $('hgt').value = H;
+  document.querySelectorAll('.presets button').forEach(b => b.setAttribute('aria-pressed', Math.abs(+b.dataset.h - H) < 1e-6));
   $('hT').textContent = fmt(t, 2);
+  const te = t + T_AFTER, fr = t / te;
+  $('scr').max = te.toFixed(2);
+  $('zone').style.width = `calc((100% - 20px) * ${fr.toFixed(4)})`;
+  $('mark').style.left = `calc(10px + (100% - 20px) * ${fr.toFixed(4)})`;
+  drawChart();
   document.querySelectorAll('.hTxt').forEach(e => e.textContent = fmt(H, 1) + ' m');
   $('calc').textContent = `t = √(2 · ${fmt(H, 1)} m / 9,81 m/s²) ≈ ${fmt(t, 2)} s`;
   $('calcV').textContent = `Am Ende ist die Kapsel ca. ${fmt(v, 1)} m/s schnell, also etwa ${Math.round(v * 3.6)} km/h.`;
@@ -436,14 +532,18 @@ function addLab(key, text, where, local, mode, cls = '', cond = null) {
   labs[key] = { el, where, local, mode, text, shown: '', left: cls.includes('left'), cond };
 }
 addLab('mag', 'Elektromagnet (Auslöser)', () => [0.06, towerTop - 0.02, 0], false, 'all');
-addLab('cap', 'Fallkapsel', () => [CAP_R + 0.01, 0.05, 0], true, 'all');
-addLab('tube', 'Fallstrecke', () => [RX + 0.01, CUSH_TOP + H * 0.5, RZ], false, 'all');
+addLab('cap', 'Fallkapsel', () => [-0.15, -CAP_H / 2 + 0.03, 0], true, 'all', 'left');
+addLab('tube', 'Fallstrecke', () => [RX + 0.01, CUSH_TOP + H * 0.5, RZ], false, 'all', '', () => !ghosts[0].visible);
+addLab('fG', 'Gewichtskraft', () => [AX - 0.02, -A_LEN + 0.02, 0], true, 'all', 'left force g', () => showForces);
+addLab('fU', 'Haltekraft', () => [AX + 0.03, upLen - 0.02, 0], true, 'all', 'left force u', () => showForces && aU.visible);
+addLab('kG', 'Gewichtskraft', () => [0.03, weight.position.y - 0.03, SPZ], true, 'cap', 'force g', () => showForces);
+addLab('kF', 'Federkraft', () => [0.03, weight.position.y + fLen - 0.004, SPZ], true, 'cap', 'force u', () => showForces && kF.visible);
 addLab('cush', 'Landekissen', () => [0.18, BASE_H + CUSH_H * 0.6, 0], false, 'all');
 addLab('cand', 'Kerze', () => [CX - 0.016, FLOOR + 0.03, EZ], true, 'cap');
 addLab('wat', 'Wasser mit Kapillare', () => [WX + 0.032, FLOOR + 0.05, EZ], true, 'cap');
 addLab('cam', 'Funkkamera', () => [0.016, -0.06, -0.122], true, 'cap');
 addLab('spr', 'Federwaage', () => [0.016, SP_TOP - 0.03, SPZ], true, 'cap');
-ghosts.forEach((g, k) => addLab('g' + k, '', () => [-0.2, g.position.y - CAP_H / 2, 0], false, 'all', 'left time', () => g.visible));
+ghosts.forEach((g, k) => addLab('g' + k, '', () => [RX + 0.02, g.position.y - CAP_H / 2, RZ], false, 'all', 'time', () => g.visible));
 let showLabs = true;
 const tmp = new THREE.Vector3();
 function updateLabels(W, Hh, b) {
@@ -462,20 +562,28 @@ function updateLabels(W, Hh, b) {
 }
 
 /* ---------- Simulation ---------- */
-const S = { phase: 'ready', t: 0, y: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, clock: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 };
-let speed = 1;
+const S = { phase: 'ready', t: 0, tt: 0, y: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, clock: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 };
+let speed = 1, paused = false;
+const tFreeOf = () => Math.sqrt(2 * H / G), tEnd = () => tFreeOf() + T_AFTER;
 function reset() {
-  Object.assign(S, { phase: 'ready', t: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 });
+  Object.assign(S, { phase: 'ready', t: 0, tt: 0, v: 0, comp: 0, w: 0, lvl: LVL_EARTH, aLand: 0, tFree: 0, sx: SP_EARTH, sv: 0, fuel: 0, flare: 0 });
   S.y = capStartY();
-  $('drop').textContent = 'Fallen lassen';
 }
-function drop() {
-  if (S.phase !== 'ready') reset();
+function drop() { reset(); S.phase = 'falling'; paused = false; }
+function simTo(T) {                 // Zustand zum Zeitpunkt T nach dem Start genau nachrechnen
+  const clk = S.clock; reset(); S.clock = clk;
+  if (T <= 0) return;
   S.phase = 'falling';
-  $('drop').textContent = 'Nochmal';
+  for (let left = T; left > 1e-9; left -= 1 / 480) step(Math.min(left, 1 / 480));
+}
+function goTo(T) { paused = true; simTo(Math.max(0, Math.min(tEnd(), T))); }
+function togglePlay() {
+  if (S.phase === 'ready' || S.tt >= tEnd() - 1e-6) drop();
+  else paused = !paused;
 }
 function step(dt) {
   S.clock += dt;
+  if (S.phase !== 'ready') S.tt += dt;
   if (S.phase === 'falling') {
     S.t += dt; S.v = G * S.t; S.y = capStartY() - 0.5 * G * S.t * S.t;
     S.fuel = Math.min(1, S.fuel + dt / 0.6);   // Wachsdampf sammelt sich um den Docht
@@ -503,6 +611,36 @@ function step(dt) {
   S.sx += S.sv * dt;
   if (S.sx > SP_MAX) { S.sx = SP_MAX; S.sv = Math.min(0, S.sv); }
   if (S.sx < -0.02) { S.sx = -0.02; S.sv = Math.max(0, S.sv); }
+}
+
+/* ---------- Weg-Zeit-Diagramm ---------- */
+const CH = { W: 340, H: 200, L: 46, R: 14, T: 14, B: 40 };
+let chX, chY;
+function drawChart() {
+  const tf = tFreeOf(), tm = Math.ceil(tf * 10) / 10 + 0.1, { W, H: Hc, L, R, T, B } = CH;
+  chX = t => L + (W - L - R) * t / tm; chY = d => Hc - B - (Hc - T - B) * d / H;
+  let g = `<rect x="${chX(0)}" y="${T}" width="${chX(tf) - chX(0)}" height="${Hc - T - B}" fill="rgba(108,196,255,.16)"/>`;
+  g += `<text x="${(chX(0) + chX(tf)) / 2}" y="${T + 16}" fill="#6cc4ff" font-size="13" text-anchor="middle">schwerelos</text>`;
+  for (let t = 0; t <= tm + 1e-9; t += 0.1) {
+    g += `<line x1="${chX(t)}" y1="${T}" x2="${chX(t)}" y2="${Hc - B}" stroke="#21395e"/>`;
+    if (Math.round(t * 10) % 2 === 0) g += `<text x="${chX(t)}" y="${Hc - B + 18}" fill="#aabfdd" font-size="13" text-anchor="middle">${fmt(t, 1)}</text>`;
+  }
+  for (let d = 0; d <= H + 1e-9; d += 0.5) g += `<line x1="${L}" y1="${chY(d)}" x2="${W - R}" y2="${chY(d)}" stroke="#21395e"/><text x="${L - 6}" y="${chY(d) + 4}" fill="#aabfdd" font-size="13" text-anchor="end">${fmt(d, 1)}</text>`;
+  let path = '';
+  for (let i = 0; i <= 60; i++) { const t = tf * i / 60; path += (i ? 'L' : 'M') + chX(t).toFixed(1) + ' ' + chY(0.5 * G * t * t).toFixed(1); }
+  g += `<path d="${path}" fill="none" stroke="#ffad47" stroke-width="3"/>`;
+  for (let t = 0.1; t < tf; t += 0.1) g += `<circle cx="${chX(t)}" cy="${chY(0.5 * G * t * t)}" r="3.5" fill="#6cc4ff"/>`;
+  g += `<text x="${W - R}" y="${Hc - 6}" fill="#aabfdd" font-size="13" text-anchor="end">Zeit t in s</text>`;
+  g += `<text x="${L}" y="${T - 2}" fill="#aabfdd" font-size="13">Fallstrecke in m</text>`;
+  g += `<line id="cGuide" stroke="#eef4ff" stroke-dasharray="4 4"/><circle id="cDot" r="7" fill="#eef4ff" stroke="#081426" stroke-width="2"/>`;
+  $('chart').innerHTML = g;
+}
+function chartDot() {
+  if (panes[2].hidden) return;
+  const t = S.phase === 'ready' ? 0 : S.phase === 'falling' ? S.t : S.tFree, d = 0.5 * G * t * t;
+  const dot = $('cDot'), gl = $('cGuide');
+  dot.setAttribute('cx', chX(t)); dot.setAttribute('cy', chY(d));
+  gl.setAttribute('x1', chX(t)); gl.setAttribute('x2', chX(t)); gl.setAttribute('y1', chY(d)); gl.setAttribute('y2', CH.H - CH.B);
 }
 
 /* ---------- Anzeige ---------- */
@@ -533,6 +671,19 @@ function applyState() {
   labs.spr.text = 'Federwaage: ' + wTxt;
   labs.cap.text = 'Fallkapsel · Waage ' + wTxt;
 
+  // Kraftpfeile
+  const big = V.b < 0.5;
+  aG.visible = showForces && big;
+  aU.visible = showForces && big && S.phase !== 'falling';
+  upLen = S.phase === 'landing' ? A_LEN * Math.min(3, 1 + S.aLand / G) : A_LEN;
+  aU.userData.len(upLen);
+  labs.fG.text = S.phase === 'falling' ? 'Gewichtskraft: wirkt weiter!' : 'Gewichtskraft';
+  labs.fU.text = S.phase === 'ready' ? 'Haltekraft (Magnet)' : S.phase === 'landing' ? 'Bremskraft (Kissen)' : 'Kissen trägt die Kapsel';
+  kG.position.set(0.024, weight.position.y, SPZ); kF.position.set(0.024, weight.position.y, SPZ);
+  fLen = 0.035 * Math.max(0, S.sx / SP_EARTH);
+  kF.userData.len(Math.max(0.009, Math.min(0.07, fLen)));
+  kG.visible = showForces && !big; kF.visible = showForces && !big && fLen > 0.006;
+
   const tShow = S.phase === 'falling' ? S.t : S.phase === 'ready' ? -1 : S.tFree;
   for (const g of ghosts) {
     const t = g.userData.t;
@@ -562,6 +713,7 @@ function applyState() {
   else if (S.phase === 'falling') { st = 'Schwerelos!'; cls = 'zero'; }
   else if (S.phase === 'landing') { st = 'Landung: kurz ca. ' + Math.round(1 + S.aLand / G) + ' g'; cls = 'hit'; }
   else st = `Gelandet: ${fmt(S.tFree, 2)} s schwerelos`;
+  if (paused && S.phase !== 'ready') st += ' · Pause';
   if (st !== lastStatus) { const el = $('status'); el.textContent = st; el.className = 'status ' + cls; lastStatus = st; }
 }
 
@@ -587,34 +739,66 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel', e => { e.preventDefault(); V.zoom = clamp(V.zoom * Math.exp(e.deltaY * 0.0012), 0.35, 2.5); }, { passive: false });
 
 /* ---------- Bedienung ---------- */
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 $('drop').addEventListener('click', drop);
-$('reset').addEventListener('click', reset);
-const segBtns = [...document.querySelectorAll('.seg button')];
-function setSpeed(s) { speed = s; segBtns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === s)); }
-segBtns.forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.s)));
-$('hgt').addEventListener('input', e => { H = +e.target.value; layout(); reset(); });
+$('tPlay').addEventListener('click', togglePlay);
+$('tReset').addEventListener('click', () => { reset(); paused = false; });
+$('tBack').addEventListener('click', () => goTo(S.tt - 0.05));
+$('tFwd').addEventListener('click', () => goTo(S.tt + 0.05));
+$('scr').addEventListener('input', e => goTo(+e.target.value));
+const spBtns = [...document.querySelectorAll('.speed button')];
+function setSpeed(v) { speed = v; spBtns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === v)); }
+spBtns.forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.s)));
+function setH(h) { H = Math.round(Math.max(0.5, Math.min(3, h)) * 10) / 10; layout(); reset(); paused = false; }
+$('hgt').addEventListener('input', e => setH(+e.target.value));
+$('hMinus').addEventListener('click', () => setH(H - 0.1));
+$('hPlus').addEventListener('click', () => setH(H + 0.1));
+document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => setH(+b.dataset.h)));
 $('vAll').addEventListener('click', () => setView('all'));
 $('vCap').addEventListener('click', () => setView('cap'));
-$('tLab').addEventListener('click', e => { showLabs = !showLabs; e.currentTarget.setAttribute('aria-pressed', showLabs); });
-$('tStr').addEventListener('click', e => { showStrobe = !showStrobe; e.currentTarget.setAttribute('aria-pressed', showStrobe); });
-let showCam = true;
-$('tCam').addEventListener('click', e => { showCam = !showCam; e.currentTarget.setAttribute('aria-pressed', showCam); $('inset').hidden = !showCam; });
+let showCam = innerWidth >= 600;
+$('oCam').checked = showCam; $('inset').hidden = !showCam;
+$('oLab').addEventListener('change', e => showLabs = e.target.checked);
+$('oFor').addEventListener('change', e => showForces = e.target.checked);
+$('oStr').addEventListener('change', e => showStrobe = e.target.checked);
+$('oAir').addEventListener('change', e => airPts.visible = e.target.checked);
+$('oCam').addEventListener('change', e => { showCam = e.target.checked; $('inset').hidden = !showCam; });
+addEventListener('pointerdown', e => { if (!e.target.closest('#menu')) $('menu').open = false; });
 addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' && e.key !== ' ') return;
-  if (e.key === ' ') { e.preventDefault(); drop(); }
-  else if (e.key === 'r' || e.key === 'R') reset();
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); return; }
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') goTo(S.tt + (e.shiftKey ? 0.01 : 0.05));
+  else if (e.key === 'ArrowLeft') goTo(S.tt - (e.shiftKey ? 0.01 : 0.05));
+  else if (e.key === 'PageDown') { e.preventDefault(); showTab(tabIdx + 1); }
+  else if (e.key === 'PageUp') { e.preventDefault(); showTab(tabIdx - 1); }
+  else if (e.key === 'r' || e.key === 'R') { reset(); paused = false; }
   else if (e.key === '1') setSpeed(1); else if (e.key === '2') setSpeed(0.25); else if (e.key === '3') setSpeed(0.1);
-  else if (e.key === 'ArrowRight') showTab(tabIdx + 1); else if (e.key === 'ArrowLeft') showTab(tabIdx - 1);
+  else if (e.key === '+') setH(H + 0.1); else if (e.key === '-') setH(H - 0.1);
 });
+let uiKey = '';
+function updateUI() {
+  const te = tEnd(), shown = Math.min(S.tt, te), running = S.phase !== 'ready' && !paused && S.tt < te;
+  const key = running + '|' + S.phase + '|' + paused;
+  if (key !== uiKey) {
+    uiKey = key;
+    $('tPlay').innerHTML = running ? ICON_PAUSE : ICON_PLAY;
+    $('tPlay').setAttribute('aria-label', running ? 'Pause' : S.phase === 'ready' ? 'Start' : paused ? 'Weiter' : 'Nochmal');
+    $('drop').textContent = S.phase === 'ready' ? 'Fallen lassen' : 'Nochmal fallen lassen';
+  }
+  if (document.activeElement !== $('scr') || !paused) $('scr').value = shown.toFixed(2);
+  $('tt').textContent = fmt(shown, 2) + ' s';
+}
 
 /* ---------- Größe & Schleife ---------- */
-let W = 1, Hh = 1, iw = 0, ih = 0;
+let W = 1, Hh = 1, iw = 0, ih = 0, insetB = 92;
 const ro = new ResizeObserver(() => {
   W = stage.clientWidth; Hh = stage.clientHeight;
   renderer.setSize(W, Hh, false);
   camera.aspect = W / Hh; camera.updateProjectionMatrix();
   iw = Math.round(clamp(W * 0.3, W < 600 ? 130 : 170, 380)); ih = Math.round(iw * 0.75);
-  Object.assign($('inset').style, { width: iw + 'px', height: ih + 'px' });
+  insetB = $('tl').offsetHeight + 22;
+  Object.assign($('inset').style, { width: iw + 'px', height: ih + 'px', bottom: insetB + 'px' });
 });
 ro.observe(stage);
 
@@ -622,11 +806,15 @@ const look = new THREE.Vector3();
 let last = performance.now();
 function frame(now) {
   const dtReal = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
-  let simDt = dtReal * speed;
-  airStep(dtReal * speed, S.w);
-  while (simDt > 1e-6) { const h = Math.min(simDt, 1 / 480); step(h); simDt -= h; }
+  if (!paused) {
+    let simDt = dtReal * speed;
+    airStep(simDt, S.w);
+    while (simDt > 1e-6) { const h = Math.min(simDt, 1 / 480); step(h); simDt -= h; }
+  }
   airDraw();
   applyState();
+  updateUI();
+  chartDot();
 
   V.b += (V.bT - V.b) * (1 - Math.exp(-dtReal * 3.5));
   const fit = Math.max(1, 0.75 / Math.min(1, camera.aspect));
@@ -645,13 +833,13 @@ function frame(now) {
     cap.updateMatrixWorld();
     camIn.lookAt(cap.localToWorld(look.set(0, -0.105, EZ)));
     renderer.setScissorTest(true);
-    renderer.setScissor(16, 16, iw, ih); renderer.setViewport(16, 16, iw, ih);
+    renderer.setScissor(16, insetB, iw, ih); renderer.setViewport(16, insetB, iw, ih);
     renderer.render(scene, camIn);
   }
   updateLabels(W, Hh, V.b);
   requestAnimationFrame(frame);
 }
-layout(); reset(); showTab(0);
+layout(); reset(); showTab(0); ro.observe($('tl'));
 requestAnimationFrame(frame);
 }
 </script>

@@ -12,16 +12,20 @@ DATEIEN
   offline_bauen.py       Baut die Offline-Datei neu, wenn index.html geändert wurde
 
 SO FÜHRST DU ES VOR
-  1. Seite öffnen, "Gesamtansicht": Aufbau erklären (Tab "Aufbau").
-  2. In Echtzeit "Fallen lassen": Alle sehen, wie kurz 0,64 s sind.
-  3. "Zeitlupe ×10" wählen und nochmal fallen lassen.
-     Unten links das Bild der Funkkamera: Die Flamme wird rund und blau,
-     das Wasser klettert im Röhrchen hoch.
-  4. Tabs "Warum schwerelos?", "Rechnung", "Kerze", "Wasser", "Vergleich"
-     der Reihe nach durchgehen (mit Pfeiltasten ← → am Laptop).
-     Bei "Kerze" und "Wasser" springt die Ansicht automatisch zur Kapsel.
-  5. Mit dem Regler "Fallhöhe" zeigen: doppelte Zeit braucht vierfache Höhe.
+  1. "Ganzer Turm": Aufbau erklären (Station 1).
+  2. "Fallen lassen" in Echtzeit: Alle sehen, wie kurz 0,64 s sind.
+  3. Station 2 "Warum schwerelos?": Die Kraftpfeile zeigen, dass die
+     Gewichtskraft weiterwirkt, aber nichts mehr dagegenhält.
+  4. Mit der Zeitleiste unten anhalten und Schritt für Schritt durchgehen.
+  5. Stationen 3 bis 6 mit "Weiter" durchgehen. Bei "Kerze" und "Wasser"
+     springt die Ansicht automatisch zur Kapsel.
 
 BEDIENUNG
+  Zeitleiste unten: Start/Pause, 0,05 s vor/zurück, Schieberegler für jeden
+  Zeitpunkt, Tempo (Echtzeit, Zeitlupe ×4, ×10). Blau = schwerelos, rot = Landung.
+  Fallhöhe: −/+ (10 cm), Regler oder 1 m / 2 m / 3 m.
+  "Anzeige": Beschriftung, Kraftpfeile, Zeitmarken, Luftströmung, Kamerabild.
   Ziehen = drehen, zwei Finger / Mausrad = zoomen
-  Leertaste = fallen lassen, R = zurücksetzen, 1/2/3 = Echtzeit/Zeitlupe ×4/×10
+  Tasten: Leertaste Start/Pause, ← → 0,05 s (mit Umschalt 0,01 s),
+          Bild↑ Bild↓ Stationen (geht auch mit Präsentations-Fernbedienung),
+          R zurück, 1/2/3 Tempo, +/- Fallhöhe
