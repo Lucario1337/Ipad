@@ -254,7 +254,7 @@ tr.me td{color:var(--zero);font-weight:600}
       <div id="panes">
         <section class="pane" data-t="Aufbau" data-v="all">
           <h2>So ist der Versuch aufgebaut</h2>
-          <p>Eine durchsichtige Röhre, <b class="hTxt">2,0 m</b> hoch. Oben hält ein <b>Elektromagnet</b> die Fallkapsel fest. Wird der Strom abgeschaltet, fällt die Kapsel und landet unten weich auf einem <b>Kissen</b>.</p>
+          <p>Ein <b>Gestell aus Alu-Rohren</b>, <b class="hTxt">2,0 m</b> Fallstrecke. Oben hält ein <b>Elektromagnet</b> die Fallkapsel fest. Wird der Strom abgeschaltet, fällt die Kapsel und landet unten weich auf einem <b>Kissen</b>. Eine <b>Funkkamera</b> in der Kapsel sendet ihr Bild auf den <b>Monitor</b>.</p>
           <ul>
             <li>In der Kapsel: eine <b>brennende Kerze</b> und ein <b>Glas Wasser</b> mit dünnem Röhrchen.</li>
             <li>Eine <b>Funkkamera</b> filmt alles von innen und sendet das Bild nach draußen.</li>
@@ -399,15 +399,68 @@ const floor = mesh(new THREE.CircleGeometry(5, 64), new THREE.MeshStandardMateri
 floor.rotation.x = -Math.PI / 2;
 const grid = new THREE.GridHelper(10, 40, 0x2a4a78, 0x17305a); grid.position.y = 0.002; scene.add(grid);
 
-/* Turm */
-mesh(cyl(0.32, 0.34, BASE_H, 48), M.dark, scene, 0, BASE_H / 2, 0);
-const cushion = mesh(cyl(0.18, 0.18, CUSH_H, 40).translate(0, CUSH_H / 2, 0), M.cush, scene, 0, BASE_H, 0);
-const tube = mesh(unitUp(0.2, 56, true), M.glass, scene, 0, BASE_H, 0);
-tube.layers.set(1); tube.renderOrder = 5;
-const struts = [100, 220, 340].map(a => mesh(unitUp(0.011, 10), M.metal, scene, 0.235 * Math.cos(a * Math.PI / 180), BASE_H, 0.235 * Math.sin(a * Math.PI / 180)));
-const rings = [0, 1, 2].map(() => { const r = mesh(new THREE.TorusGeometry(0.205, 0.009, 8, 56), M.metal, scene); r.rotation.x = Math.PI / 2; return r; });
-const topUnit = mesh(cyl(0.27, 0.27, 0.06, 48), M.dark, scene);
-const magnet = mesh(cyl(0.05, 0.05, 0.04, 24), M.red, scene);
+/* Turm wie im DLR_School_Lab: Gestell aus Alu-Rohren auf einer Holzplatte */
+const PX = 0.36, PZ = 0.27, PR = 0.016;                    // Pfosten-Abstand, Rohrradius
+const rig = new THREE.Group(); scene.add(rig);
+const alu = new THREE.MeshStandardMaterial({ color: 0xc9d0d8, metalness: 0.55, roughness: 0.32 });
+const wood = new THREE.MeshStandardMaterial({ color: 0xd6a066, roughness: 0.75 });
+const plate = mesh(new THREE.BoxGeometry(2 * PX + 0.16, BASE_H, 2 * PZ + 0.16), wood, scene, 0, BASE_H / 2, 0);
+mesh(new THREE.BoxGeometry(0.56, 0.008, 0.44), new THREE.MeshStandardMaterial({ color: 0x2c3a66, roughness: 1 }), scene, 0, BASE_H + 0.004, 0);
+function pillowGeo(w, h, d) {                               // Kissen: in der Mitte dick, am Rand flach
+  const g = new THREE.BoxGeometry(1, 1, 1, 20, 6, 16), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const k = Math.sqrt(Math.max(0, (1 - (2 * x) ** 4) * (1 - (2 * z) ** 4)));
+    p.setXYZ(i, x * w, (y + 0.5) * h * (0.25 + 0.75 * k), z * d);
+  }
+  g.computeVertexNormals(); return g;
+}
+const cushion = mesh(pillowGeo(0.42, CUSH_H, 0.34), new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.95 }), scene, 0, BASE_H + 0.008, 0);
+const tube = new THREE.Group();                             // (unsichtbarer Platzhalter für die Fallstrecke)
+const pipe = (x1, y1, z1, x2, y2, z2) => {
+  const a = new THREE.Vector3(x1, y1, z1), b = new THREE.Vector3(x2, y2, z2), m = mesh(unitUp(PR, 12), alu, rig);
+  m.position.copy(a); m.scale.y = a.distanceTo(b);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.sub(a).normalize()); return m;
+};
+const fitting = (x, y, z) => mesh(cyl(PR * 1.6, PR * 1.6, 0.05, 14), alu, rig, x, y, z);
+let tallPoles = [], topBits = [];
+function buildRig(top) {                                    // wird bei jeder Fallhöhe neu gebaut
+  rig.clear();
+  const B = BASE_H, cageH = Math.min(1.05, top - 0.35);
+  // hinten: zwei hohe Pfosten bis zum Querbalken, vorne: niedriger Käfig um das Kissen
+  for (const sx of [-1, 1]) {
+    pipe(sx * PX, B, -PZ, sx * PX, top, -PZ);
+    pipe(sx * PX, B, PZ, sx * PX, B + cageH, PZ);
+    pipe(sx * PX, B + 0.12, -PZ, sx * PX, B + 0.12, PZ);     // Seitenholme
+    pipe(sx * PX, B + 0.5, -PZ, sx * PX, B + 0.5, PZ);
+    pipe(sx * PX, B + cageH, -PZ, sx * PX, B + cageH, PZ);
+    for (const y of [B + 0.12, B + 0.5, B + cageH]) { fitting(sx * PX, y, PZ); fitting(sx * PX, y, -PZ); }
+    mesh(cyl(0.035, 0.04, 0.012, 16), alu, rig, sx * PX, B + 0.006, PZ);
+    mesh(cyl(0.035, 0.04, 0.012, 16), alu, rig, sx * PX, B + 0.006, -PZ);
+  }
+  pipe(-PX, B + 0.5, PZ, PX, B + 0.5, PZ); pipe(-PX, B + 0.12, -PZ, PX, B + 0.12, -PZ);
+  pipe(-PX, top, -PZ, PX, top, -PZ);                         // Querbalken oben
+  pipe(0, top, -PZ, 0, top, 0);                              // Ausleger zur Mitte, daran der Magnet
+  fitting(-PX, top, -PZ); fitting(PX, top, -PZ);
+  mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), alu, rig, 0, top, 0);
+  mesh(cyl(0.006, 0.006, 0.08, 8), M.dark, rig, 0, top - 0.06, 0);
+}
+const topUnit = new THREE.Group(), struts = [], rings = [];
+const magnet = mesh(cyl(0.045, 0.045, 0.035, 24), M.red, scene);
+
+/* Raum: blaue Stellwand dahinter, rechts Schrank mit Monitor fürs Funkbild */
+const wall = new THREE.Group(); scene.add(wall);
+mesh(new THREE.BoxGeometry(1.5, 1.7, 0.03), new THREE.MeshStandardMaterial({ color: 0x1f4fc4, roughness: 0.95 }), wall, 0, 1.4, -0.62);
+for (const x of [-0.77, 0.77]) mesh(new THREE.BoxGeometry(0.04, 2.3, 0.05), new THREE.MeshStandardMaterial({ color: 0x9aa4b2, metalness: 0.4, roughness: 0.4 }), wall, x, 1.15, -0.62);
+const cabX = 0.95, cabZ = -0.15;
+mesh(new THREE.BoxGeometry(0.42, 0.78, 0.5), new THREE.MeshStandardMaterial({ color: 0x23315a, roughness: 0.85 }), scene, cabX, 0.39, cabZ);
+mesh(new THREE.BoxGeometry(0.46, 0.025, 0.54), wood, scene, cabX, 0.79, cabZ);
+const monitor = new THREE.Group(); monitor.position.set(cabX, 0.8, cabZ); monitor.rotation.y = -0.5; scene.add(monitor);
+mesh(new THREE.BoxGeometry(0.12, 0.012, 0.1), M.dark, monitor, 0, 0.006, 0);
+mesh(new THREE.BoxGeometry(0.03, 0.12, 0.02), M.dark, monitor, 0, 0.07, -0.01);
+mesh(new THREE.BoxGeometry(0.36, 0.28, 0.03), M.dark, monitor, 0, 0.26, 0);
+const screenRT = new THREE.WebGLRenderTarget(320, 240);
+const screen = mesh(new THREE.PlaneGeometry(0.33, 0.25), new THREE.MeshBasicMaterial({ map: screenRT.texture, toneMapped: false }), monitor, 0, 0.26, 0.016);
 const ruler = new THREE.Group(); scene.add(ruler);
 const RX = 0.29 * Math.cos(0.35), RZ = 0.29 * Math.sin(0.35);
 
@@ -542,10 +595,7 @@ let showForces = true, upLen = A_LEN, fLen = 0.035;
 /* ---------- Höhe anpassen ---------- */
 function layout() {
   towerTop = CUSH_TOP + H + CAP_H + 0.08;
-  tube.scale.y = towerTop - BASE_H;
-  struts.forEach(s => s.scale.y = towerTop - BASE_H);
-  rings[0].position.y = BASE_H + 0.02; rings[1].position.y = (BASE_H + towerTop) / 2; rings[2].position.y = towerTop - 0.01;
-  topUnit.position.y = towerTop + 0.03;
+  buildRig(towerTop + 0.09);
   magnet.position.y = towerTop - 0.02;
   ruler.clear();
   const bar = mesh(unitUp(0.004, 6), M.tick, ruler, RX, CUSH_TOP, RZ); bar.scale.y = H;
@@ -583,6 +633,8 @@ addLab('fG', 'Gewichtskraft', () => [AX - 0.02, -A_LEN * Math.max(0.3, G / G0) +
 addLab('fU', 'Haltekraft', () => [AX + 0.03, upLen - 0.02, 0], true, 'all', 'left force u', () => showForces && aU.visible);
 addLab('kG', 'Gewichtskraft', () => [0.03, weight.position.y - 0.03, SPZ], true, 'cap', 'force g', () => showForces);
 addLab('kF', 'Federkraft', () => [0.03, weight.position.y + fLen - 0.004, SPZ], true, 'cap', 'force u', () => showForces && kF.visible);
+addLab('mon', 'Monitor (Funkbild)', () => [cabX, 1.23, cabZ], false, 'all', '', () => monitor.visible);
+addLab('rig', 'Gestell aus Alu-Rohren', () => [-PX, BASE_H + 0.75, -PZ], false, 'all', 'left');
 addLab('cush', 'Landekissen', () => [0.18, BASE_H + CUSH_H * 0.6, 0], false, 'all');
 addLab('cand', 'Kerze', () => [CX - 0.016, FLOOR + 0.03, EZ], true, 'cap');
 addLab('wat', 'Wasser mit Kapillare', () => [WX + 0.032, FLOOR + 0.05, EZ], true, 'cap');
@@ -898,14 +950,19 @@ function frame(now) {
 
   V.b += (V.bT - V.b) * (1 - Math.exp(-dtReal * 3.5));
   const fit = Math.max(1, 0.75 / Math.min(1, camera.aspect));
-  const tY = (towerTop * 0.56) * (1 - V.b) + (S.y - 0.07) * V.b;
-  const r = ((towerTop + 1.1) / 0.68 * fit * (1 - V.b) + 0.72 * V.b) * V.zoom;
+  const tY = (towerTop * 0.62) * (1 - V.b) + (S.y - 0.07) * V.b;
+  const r = ((towerTop + 1.35) / 0.68 * fit * (1 - V.b) + 0.72 * V.b) * V.zoom;
   const frameOn = V.b < 0.5;
   if (!frameOn) ghosts.forEach(g => g.visible = false);
-  struts.forEach(s => s.visible = frameOn); rings.forEach(r => r.visible = frameOn);
+  rig.visible = wall.visible = frameOn;
   camera.position.set(r * Math.sin(V.phi) * Math.sin(V.theta), tY + r * Math.cos(V.phi), r * Math.sin(V.phi) * Math.cos(V.theta));
   camera.lookAt(0, tY, 0);
 
+  if (frameOn) {                      // Monitor zeigt das Funkbild aus der Kapsel
+    cap.updateMatrixWorld();
+    camIn.lookAt(cap.localToWorld(look.set(0, -0.105, EZ)));
+    renderer.setRenderTarget(screenRT); renderer.render(scene, camIn); renderer.setRenderTarget(null);
+  }
   renderer.setScissorTest(false);
   renderer.setViewport(0, 0, W, Hh);
   renderer.render(scene, camera);

@@ -28,6 +28,8 @@ BEDIENUNG
   Fallhöhe: −/+ (10 cm), Regler oder 1 m / 2 m / 3 m.
   Ort: Erde, Mars oder Mond (dort fällt die Kapsel langsamer).
   Messwerte stehen oben links im 3D-Bild.
+  Das Modell ist dem echten Turm im DLR_School_Lab nachgebaut: Alu-Rohrgestell,
+  Holzplatte mit Kissen, blaue Stellwand, Monitor mit dem Bild der Funkkamera.
   Erklär-Text oben im 3D-Bild: sagt zu jedem Moment, was gerade passiert.
   Kamerabild unten links = fallende Kapsel, unten rechts (orange) = dieselbe
   Kapsel im Stillstand zum Vergleich (Flamme, Wasser, Federwaage).
