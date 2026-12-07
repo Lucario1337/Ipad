@@ -67,8 +67,13 @@ h1,h2,h3,.num,.btn,.tab{font-family:"Barlow Semi Condensed",Barlow,system-ui,san
 .hud .g .bar{grid-column:1/-1}
 .hud .g small:last-child{grid-column:1/-1;margin-top:5px}
 .hud em{font-style:normal;color:var(--ink);font-weight:600}
-#inset{position:absolute;left:16px;bottom:92px;border:2px solid #d8e6ff;border-radius:10px;pointer-events:none}
-#inset .cap{position:absolute;left:8px;top:6px;font:600 14px Barlow,system-ui,sans-serif;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:6px}
+#inset,#inset2{position:absolute;left:16px;bottom:92px;border:2px solid #d8e6ff;border-radius:10px;pointer-events:none}
+#inset2{left:auto;right:16px;border-color:var(--flame)}
+#inset2 .cap{color:#ffd9a6}
+.say{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 520px));padding:10px 16px;border-radius:12px;background:rgba(8,20,38,.9);border:1px solid var(--line);border-left:5px solid var(--zero);font:600 19px/1.3 Barlow,system-ui,sans-serif;text-align:left;pointer-events:none;transition:opacity .25s}
+.say:empty{opacity:0}
+.say.earth{border-left-color:var(--flame)}.say.hit{border-left-color:var(--hit)}
+#inset .cap,#inset2 .cap{position:absolute;left:8px;top:6px;font:600 14px Barlow,system-ui,sans-serif;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:6px}
 #inset .cap i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4b4b;margin-right:6px;vertical-align:1px}
 #inset .tc{position:absolute;right:8px;bottom:6px;font:700 18px "Barlow Semi Condensed",system-ui,sans-serif;background:rgba(0,0,0,.55);padding:0 8px;border-radius:6px}
 .tl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 10px;background:rgba(8,20,38,.9);border:1px solid var(--line);border-radius:14px}
@@ -138,6 +143,9 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap}
 tr.me td{color:var(--zero);font-weight:600}
 .foot{color:var(--soft);font-size:14px;margin:0}
 .err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-size:20px}
+@media (max-width:1250px){
+  .say{width:auto;left:240px;right:14px;transform:none}
+}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr);height:auto}
   .stage{height:72vh;min-height:460px}
@@ -153,7 +161,8 @@ tr.me td{color:var(--zero);font-weight:600}
   .hud .g .bar,.hud .g small:last-child{display:none}
   .vseg button,.menu summary{min-height:40px;padding:0 10px;font-size:15px}
   .pop{left:0;right:auto}
-  #inset .cap{font-size:12px}
+  #inset .cap,#inset2 .cap{font-size:12px}
+  .say{top:auto;bottom:168px;left:14px;right:14px;width:auto;transform:none;font-size:16px;padding:8px 12px}
   .tt{min-width:64px;font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){.status,.bar i{transition:none}}
@@ -188,11 +197,15 @@ tr.me td{color:var(--zero);font-weight:600}
           <label><input type="checkbox" id="oStr" checked> Zeitmarken (alle 0,1 s)</label>
           <label><input type="checkbox" id="oAir" checked> Luftströmung an der Kerze</label>
           <label><input type="checkbox" id="oCam" checked> Bild der Funkkamera</label>
+          <label><input type="checkbox" id="oCmp" checked> Vergleichsbild (Kapsel steht still)</label>
+          <label><input type="checkbox" id="oSay" checked> Erklär-Texte im Bild</label>
           <p>Ziehen: drehen · Zwei Finger oder Mausrad: zoomen<br>Tasten: Leertaste Start/Pause · ← → Zeit · Bild↑↓ Station</p>
         </div>
       </details>
     </div>
-    <div id="inset"><div class="cap"><i></i>Funkkamera in der Kapsel</div><div class="tc" id="insetT">0,00 s</div></div>
+    <div id="inset"><div class="cap"><i></i>Fallende Kapsel</div><div class="tc" id="insetT">0,00 s</div></div>
+    <div id="inset2"><div class="cap">Zum Vergleich: steht still</div></div>
+    <div class="say" id="say" aria-live="polite"></div>
     <div class="tl" id="tl">
       <button class="ib" id="tReset" aria-label="Zurück zum Start" title="Zurück zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
       <button class="ib" id="tBack" aria-label="0,05 Sekunden zurück" title="0,05 s zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -568,7 +581,7 @@ function addLab(key, text, where, local, mode, cls = '', cond = null) {
 addLab('mag', 'Elektromagnet (Auslöser)', () => [0.06, towerTop - 0.02, 0], false, 'all');
 addLab('cap', 'Fallkapsel', () => [-0.15, -CAP_H / 2 + 0.03, 0], true, 'all', 'left');
 addLab('tube', 'Fallstrecke', () => [RX + 0.01, CUSH_TOP + H * 0.5, RZ], false, 'all', '', () => !ghosts[0].visible);
-addLab('fG', 'Gewichtskraft', () => [AX - 0.02, -A_LEN + 0.02, 0], true, 'all', 'left force g', () => showForces);
+addLab('fG', 'Gewichtskraft', () => [AX - 0.02, -A_LEN * Math.max(0.3, G / G0) + 0.02, 0], true, 'all', 'left force g', () => showForces);
 addLab('fU', 'Haltekraft', () => [AX + 0.03, upLen - 0.02, 0], true, 'all', 'left force u', () => showForces && aU.visible);
 addLab('kG', 'Gewichtskraft', () => [0.03, weight.position.y - 0.03, SPZ], true, 'cap', 'force g', () => showForces);
 addLab('kF', 'Federkraft', () => [0.03, weight.position.y + fLen - 0.004, SPZ], true, 'cap', 'force u', () => showForces && kF.visible);
@@ -681,25 +694,26 @@ function chartDot() {
 /* ---------- Anzeige ---------- */
 const orange = new THREE.Color(0xffa63a), blue = new THREE.Color(0x3f86ff), core = new THREE.Color(0xfff1b8), coreB = new THREE.Color(0x9cc9ff), flareC = new THREE.Color(0xffe27a);
 let lastStatus = '';
-function applyState() {
-  cap.position.y = S.y;
-  cushion.scale.y = Math.max(0.2, (CUSH_H - S.comp) / CUSH_H);
-  const w = S.w, ft = S.clock;
+function applyInner(w, fl, lvl, sx, ft) {   // Flamme, Wasser und Federwaage in der Kapsel
   const flick = (1 - w) * (0.07 * Math.sin(ft * 23) + 0.04 * Math.sin(ft * 41 + 1.3));
   for (const f of [fOut, fIn]) { f.morphTargetInfluences[0] = w; }
-  const fl = S.flare, fx = 1 + 0.3 * fl, fy = 1 + 0.85 * fl;
+  const fx = 1 + 0.3 * fl, fy = 1 + 0.85 * fl;
   fOut.scale.set(FS * fx, FS * fy * (1 + flick), FS * fx); fIn.scale.set(FS * 0.55 * fx, FS * 0.6 * fy * (1 + flick), FS * 0.55 * fx);
   fOut.position.x = CX + (1 - w) * 0.0012 * Math.sin(ft * 13);
   fOut.material.color.copy(orange).lerp(blue, w).lerp(flareC, Math.min(1, fl * 0.5)); fOut.material.opacity = Math.min(1, 0.85 - 0.2 * w + 0.15 * fl);
   fIn.material.color.copy(core).lerp(coreB, w); fIn.material.opacity = 0.9 - 0.6 * w;
   fLight.color.copy(fOut.material.color); fLight.intensity = 0.006 - 0.004 * w + 0.014 * fl;
-  labs.cand.text = fl > 0.15 ? 'Kerze: flackert auf!' : 'Kerze';
-  cwater.scale.y = Math.max(0.001, S.lvl);
-
-  const L = SP_L0 + S.sx;
+  cwater.scale.y = Math.max(0.001, lvl);
+  const L = SP_L0 + sx;
   coils.forEach((c, i) => c.position.y = SP_TOP - 0.008 - L * i / (coils.length - 1));
   hook.position.y = SP_TOP - 0.008 - L - 0.004;
   weight.position.y = SP_TOP - 0.008 - L - 0.008 - 0.011;
+}
+function applyState() {
+  cap.position.y = S.y;
+  cushion.scale.y = Math.max(0.2, (CUSH_H - S.comp) / CUSH_H);
+  applyInner(S.w, S.flare, S.lvl, S.sx, S.clock);
+  labs.cand.text = S.flare > 0.15 ? 'Kerze: flackert auf!' : 'Kerze';
   const grams = Math.max(0, Math.round(100 * S.sx / SP_EARTH));
   const wTxt = S.sx >= SP_MAX - 1e-4 ? 'Anschlag!' : grams + ' g';
   $('wRead').textContent = wTxt;
@@ -710,9 +724,9 @@ function applyState() {
   const big = V.b < 0.5;
   aG.visible = showForces && big;
   aU.visible = showForces && big && S.phase !== 'falling';
-  upLen = S.phase === 'landing' ? A_LEN * Math.min(3, 1 + S.aLand / G) : A_LEN;
-  aG.userData.len(A_LEN * Math.max(0.3, G / G0)); aU.userData.len(S.phase === 'landing' ? upLen : A_LEN * Math.max(0.3, G / G0));
-  aU.userData.len(upLen);
+  const gLen = A_LEN * Math.max(0.3, G / G0);
+  upLen = S.phase === 'landing' ? gLen * Math.min(3, 1 + S.aLand / G) : gLen;
+  aG.userData.len(gLen); aU.userData.len(upLen);
   labs.fG.text = S.phase === 'falling' ? 'Gewichtskraft: wirkt weiter!' : 'Gewichtskraft';
   labs.fU.text = S.phase === 'ready' ? 'Haltekraft (Magnet)' : S.phase === 'landing' ? 'Bremskraft (Kissen)' : 'Kissen trägt die Kapsel';
   kG.position.set(0.024, weight.position.y, SPZ); kF.position.set(0.024, weight.position.y, SPZ);
@@ -803,6 +817,26 @@ placeBtns.forEach(b => b.addEventListener('click', () => {
 }));
 $('vAll').addEventListener('click', () => setView('all'));
 $('vCap').addEventListener('click', () => setView('cap'));
+let showCmp = innerWidth >= 600, showSay = true;
+$('oCmp').checked = showCmp; $('inset2').hidden = !showCmp;
+$('oCmp').addEventListener('change', e => { showCmp = e.target.checked; $('inset2').hidden = !showCmp; sizeAll(); });
+$('oSay').addEventListener('change', e => showSay = e.target.checked);
+let sayKey = '';
+function say() {
+  let t = '', cls = '';
+  if (showSay) {
+    const f = S.phase === 'falling' ? S.t / tFreeOf() : 0, near = V.b > 0.5;
+    if (S.phase === 'ready') { t = 'Der Magnet hält die Kapsel fest. Haltekraft und Gewichtskraft sind gleich groß.'; cls = 'earth'; }
+    else if (S.phase === 'falling') {
+      if (f < 0.15) t = 'Strom aus! Der Magnet lässt los.';
+      else if (!near) t = f < 0.55 ? 'Kapsel, Kerze und Wasser fallen gleich schnell. Darum ist alles schwerelos.' : 'Die Kapsel wird immer schneller: Die Abstände der Zeitmarken wachsen.';
+      else t = f < 0.4 ? 'Federwaage zeigt 0 g: Nichts zieht mehr nach unten.' : f < 0.7 ? 'Heiße Luft steigt nicht mehr auf. Die Flamme wird rund und blau.' : 'Das Wasser klettert im Röhrchen nach oben.';
+    } else if (S.phase === 'landing') { t = 'Das Kissen bremst die Kapsel: ein kurzer, starker Ruck.'; cls = 'hit'; }
+    else { t = S.flare > 0.15 ? 'Die Schwerkraft ist zurück. Frische Luft strömt nach: Die Flamme flackert auf!' : 'Gelandet. Flamme und Wasser sind wieder wie vorher.'; cls = 'earth'; }
+  }
+  const key = t + cls;
+  if (key !== sayKey) { sayKey = key; const el = $('say'); el.textContent = t; el.className = 'say ' + cls; }
+}
 let showCam = innerWidth >= 600;
 $('oCam').checked = showCam; $('inset').hidden = !showCam;
 $('oLab').addEventListener('change', e => showLabs = e.target.checked);
@@ -838,14 +872,16 @@ function updateUI() {
 
 /* ---------- Größe & Schleife ---------- */
 let W = 1, Hh = 1, iw = 0, ih = 0, insetB = 92;
-const ro = new ResizeObserver(() => {
+function sizeAll() {
   W = stage.clientWidth; Hh = stage.clientHeight;
   renderer.setSize(W, Hh, false);
   camera.aspect = W / Hh; camera.updateProjectionMatrix();
-  iw = Math.round(clamp(W * 0.3, W < 600 ? 130 : 170, 380)); ih = Math.round(iw * 0.75);
+  iw = Math.round(clamp(W * (showCmp ? 0.26 : 0.3), W < 600 ? 120 : 170, 360)); ih = Math.round(iw * 0.75);
   insetB = $('tl').offsetHeight + 22;
   Object.assign($('inset').style, { width: iw + 'px', height: ih + 'px', bottom: insetB + 'px' });
-});
+  Object.assign($('inset2').style, { width: iw + 'px', height: ih + 'px', bottom: insetB + 'px' });
+}
+const ro = new ResizeObserver(sizeAll);
 ro.observe(stage);
 
 const look = new THREE.Vector3();
@@ -883,6 +919,16 @@ function frame(now) {
     renderer.render(scene, camIn);
   }
   updateLabels(W, Hh, V.b);
+  if (showCmp) {                      // gleiche Kapsel, aber sie steht still auf dem Tisch
+    cap.updateMatrixWorld();
+    camIn.lookAt(cap.localToWorld(look.set(0, -0.105, EZ)));
+    applyInner(wRest(), 0, lvlRest(), G / (SP_W * SP_W), S.clock);
+    const x = W - 16 - iw;
+    renderer.setScissorTest(true);
+    renderer.setScissor(x, insetB, iw, ih); renderer.setViewport(x, insetB, iw, ih);
+    renderer.render(scene, camIn);
+  }
+  say();
   requestAnimationFrame(frame);
 }
 layout(); reset(); showTab(0); ro.observe($('tl'));
