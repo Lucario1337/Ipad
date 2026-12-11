@@ -201,7 +201,7 @@ tr.me td{color:var(--zero);font-weight:600}
           <label><input type="checkbox" id="oAir" checked> Luftströmung an der Kerze</label>
           <label><input type="checkbox" id="oCam" checked> Bild der Funkkamera</label>
           <label><input type="checkbox" id="oCmp" checked> Vergleichsbild (Kapsel steht still)</label>
-          <label><input type="checkbox" id="oSay" checked> Erklär-Texte im Bild</label>
+          <label><input type="checkbox" id="oSay"> Erklär-Texte im Bild</label>
           <p>Ziehen: drehen · Zwei Finger oder Mausrad: zoomen<br>Tasten: Leertaste Start/Pause · ← → Zeit · Bild↑↓ Station</p>
         </div>
       </details>
@@ -883,10 +883,10 @@ placeBtns.forEach(b => b.addEventListener('click', () => {
 }));
 $('vAll').addEventListener('click', () => setView('all'));
 $('vCap').addEventListener('click', () => setView('cap'));
-let showCmp = innerWidth >= 600, showSay = true;
+let showCmp = innerWidth >= 600, showSay = false;   // Erklär-Texte aus: Wir erklären selbst
 $('oCmp').checked = showCmp; $('inset2').hidden = !showCmp;
 $('oCmp').addEventListener('change', e => { showCmp = e.target.checked; $('inset2').hidden = !showCmp; sizeAll(); });
-$('oSay').addEventListener('change', e => showSay = e.target.checked);
+$('oSay').addEventListener('change', e => { showSay = e.target.checked; sizeAll(); });
 let sayKey = '';
 function say() {
   let t = '', cls = '';
@@ -950,7 +950,7 @@ function sizeAll() {
   if (cols) {
     const cw = Math.round(clamp(W * 0.3, 180, 340));
     W3 = W - cw - 14;
-    const avail = Hh - tlH - 24 - 66 - (W < 760 ? 150 : 120);   // Platz für die Bilder, darunter der Erklär-Text
+    const avail = Hh - tlH - 24 - 66 - (showSay ? (W < 760 ? 150 : 120) : 0);   // Platz für die Bilder, darunter der Erklär-Text
     iw = cw; ih = Math.round(iw * 0.75);
     if (nIn && nIn * ih + (nIn - 1) * 10 > avail) { ih = Math.max(90, Math.floor((avail - (nIn - 1) * 10) / nIn)); iw = Math.round(ih / 0.75); }
     let y = 66;

@@ -30,7 +30,7 @@ BEDIENUNG
   Messwerte stehen oben links im 3D-Bild.
   Das Modell ist dem echten Turm im DLR_School_Lab nachgebaut: Alu-Rohrgestell,
   Holzplatte mit Kissen, blaue Stellwand, Monitor mit dem Bild der Funkkamera.
-  Erklär-Text oben im 3D-Bild: sagt zu jedem Moment, was gerade passiert.
+  Erklär-Texte (aus, unter "Anzeige" einschaltbar): sagen zu jedem Moment, was passiert.
   Kamerabild unten links = fallende Kapsel, unten rechts (orange) = dieselbe
   Kapsel im Stillstand zum Vergleich (Flamme, Wasser, Federwaage).
   "Anzeige": Beschriftung, Kraftpfeile, Zeitmarken, Luftströmung, Kamerabild,
